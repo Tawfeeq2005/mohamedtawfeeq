@@ -20,7 +20,7 @@
     var h = d.querySelector('.sub-head h2'), id = d.getAttribute('data-sub-id');
     if (h && PF.openSub) cmds.push({ t: h.textContent.trim(), icon: 'doc', kind: 'Page', run: function () { PF.openSub(id); } });
   });
-  [['lab', '3D lab: medical gas pipeline and CNC', 'cube'], ['case-title', 'NasoPulse AI project', 'heart']].forEach(function (x) {
+  [['lab', '3D lab: medical gas pipeline and CNC', 'cube'], ['case-title', 'NasoPulse AI project', 'heart'], ['meditrack-card', 'MediTrack project card', 'list']].forEach(function (x) {
     var el = D.getElementById(x[0]);
     if (el) cmds.push({ t: x[1], icon: x[2], kind: 'Jump', run: function () { PF.scrollToEl(el); } });
   });
@@ -32,7 +32,6 @@
   if (wa) cmds.push({ t: 'Message on WhatsApp', icon: 'whatsapp', kind: 'Action', run: function () { window.open(wa.href, '_blank', 'noopener'); } });
   if (li) cmds.push({ t: 'Open LinkedIn', icon: 'linkedin', kind: 'Action', run: function () { window.open(li.href, '_blank', 'noopener'); } });
   cmds.push({ t: 'Work with me', icon: 'briefcase', kind: 'Action', run: function () { PF.openDialog(D.getElementById('wwm')); } });
-  cmds.push({ t: 'View project slides', icon: 'slides', kind: 'Action', run: function () { var f = $('[data-lb="slides"]'); if (f) PF.lightbox('slides', f); } });
   cmds.push({ t: 'Switch light or dark theme', icon: 'moon', kind: 'Action', run: function () { PF.toggleTheme(); } });
 
   var shown = [], sel = 0;

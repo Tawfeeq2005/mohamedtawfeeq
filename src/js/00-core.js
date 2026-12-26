@@ -84,102 +84,67 @@
   var mq = W.matchMedia('(prefers-color-scheme: dark)');
   if (mq.addEventListener) mq.addEventListener('change', function (e) { if (!PF.store.get('theme')) setTheme(e.matches ? 'dark' : 'light'); });
 
-  /* ---------- smooth scroll ----------
-     Wheel: frame-rate independent easing toward a target (mouse wheels glide, trackpads follow closely).
-     Keyboard: arrows, Page Up/Down, Space, Home and End glide too.
-     Jumps (nav links, 3D models): a timed ease-in-out tween that keeps following the target element
-     if layout shifts under it. Any user scroll (touch, scrollbar drag) takes over at once. */
-  var smooth = { on: PF.fine && !PF.reduced, cur: W.scrollY, target: W.scrollY, raf: 0, last: 0, k: 9, tween: null, expect: null };
-  PF.smooth = smooth;
+  /* ---------- scrolling ----------
+     Wheel, trackpad, touch and keys use the browser's own scrolling: it runs off the main thread at the screen's full
+     refresh rate (60, 120, 144 Hz ...), so a busy script cannot make it stutter. Do not add a non-passive wheel or
+     touchmove listener on the page: that would switch it off.
+     Only jumps (nav links, 3D models, back to top) are animated here: a timed ease-in-out that keeps following the
+     target if the layout shifts, and that any scroll by the user cancels.
+     PF.scrolling is true while the page moves; the 3D scenes rest during that time. */
+  var smooth = { raf: 0, tween: null, expect: null };
   if (!PF.reduced) H.classList.add('smooth');
   function maxScroll() { return Math.max(0, H.scrollHeight - W.innerHeight); }
   function clampY(y) { return Math.max(0, Math.min(maxScroll(), y)); }
-  function canScroll(el, dy) {
-    while (el && el !== D.body && el !== H) {
-      if (el.nodeType === 1) {
-        if (el.hasAttribute('data-native-scroll')) return true;
-        var st = getComputedStyle(el), oy = st.overflowY;
-        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) {
-          if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
-        }
-      }
-      el = el.parentNode;
-    }
-    return false;
-  }
   function elTop(el) { return clampY(el.getBoundingClientRect().top + W.scrollY - (parseFloat(getComputedStyle(H).scrollPaddingTop) || 80)); }
   function easeIO(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
-  function halt() { smooth.raf = 0; smooth.last = 0; smooth.tween = null; smooth.expect = null; smooth.cur = smooth.target = W.scrollY; }
-  function put(y) { W.scrollTo(0, y); smooth.expect = W.scrollY; }
+  function halt() { if (smooth.raf) cancelAnimationFrame(smooth.raf); smooth.raf = 0; smooth.tween = null; smooth.expect = null; }
   function loop(now) {
-    // the user scrolled some other way (scrollbar, touch, find-in-page): hand control back
-    if (smooth.expect != null && Math.abs(W.scrollY - smooth.expect) > 3) { halt(); return; }
-    var dt = smooth.last ? Math.min(0.05, (now - smooth.last) / 1000) : 1 / 60;
-    smooth.last = now;
     var tw = smooth.tween;
-    if (tw) {
-      var p = Math.min(1, (now - tw.t0) / tw.dur), to = tw.el ? elTop(tw.el) : tw.to;
-      smooth.cur = smooth.target = tw.from + (to - tw.from) * easeIO(p);
-      put(smooth.cur);
-      if (p >= 1) { smooth.raf = 0; smooth.last = 0; smooth.tween = null; return; }
-    } else {
-      var d = smooth.target - smooth.cur;
-      if (Math.abs(d) < 0.35) { smooth.cur = smooth.target; put(smooth.cur); smooth.raf = 0; smooth.last = 0; return; }
-      smooth.cur += d * (1 - Math.exp(-smooth.k * dt));
-      put(smooth.cur);
-    }
+    // the user scrolled in the meantime: hand control back
+    if (!tw || (smooth.expect != null && Math.abs(W.scrollY - smooth.expect) > 3)) { halt(); return; }
+    var p = Math.max(0, Math.min(1, (now - tw.t0) / tw.dur)), to = tw.el ? elTop(tw.el) : tw.to;
+    W.scrollTo(0, tw.from + (to - tw.from) * easeIO(p));
+    smooth.expect = W.scrollY;
+    if (p >= 1) { halt(); return; }
     smooth.raf = requestAnimationFrame(loop);
   }
-  function run() { if (!smooth.raf) { smooth.last = 0; smooth.expect = null; smooth.raf = requestAnimationFrame(loop); } }
-  function nudge(dy, k) {
-    smooth.tween = null;
-    if (!smooth.raf) smooth.cur = smooth.target = W.scrollY;
-    smooth.k = k;
-    smooth.target = clampY(smooth.target + dy);
-    run();
-  }
-  if (smooth.on) {
-    W.addEventListener('wheel', function (e) {
-      if (e.ctrlKey || e.defaultPrevented || D.querySelector('dialog[open]')) return;
-      var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? W.innerHeight : 1);
-      if (Math.abs(e.deltaX) > Math.abs(dy)) return;
-      if (canScroll(e.target, dy)) return;
-      e.preventDefault();
-      // trackpads send many small or fractional steps and carry their own momentum
-      var pad = e.deltaMode === 0 && (Math.abs(dy) < 50 || dy % 1 !== 0);
-      nudge(dy, pad ? 18 : 7.5);
-    }, { passive: false });
-    D.addEventListener('keydown', function (e) {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || D.querySelector('dialog[open]')) return;
-      var t = e.target;
-      if (t && t.closest && t.closest('input, textarea, select, button, [contenteditable], [role="tab"], [role="tablist"], [role="slider"], [data-rail], .lab-stage, .case-stage, summary')) return;
-      var page = W.innerHeight - 120, dy = null;
-      switch (e.key) {
-        case 'ArrowDown': dy = 110; break;
-        case 'ArrowUp': dy = -110; break;
-        case 'PageDown': dy = page; break;
-        case 'PageUp': dy = -page; break;
-        case ' ': dy = e.shiftKey ? -page : page; break;
-        case 'Home': e.preventDefault(); PF.scrollTo(0); return;
-        case 'End': e.preventDefault(); PF.scrollTo(maxScroll()); return;
-      }
-      if (dy == null) return;
-      e.preventDefault();
-      nudge(dy, 9);
-    });
-  }
-  W.addEventListener('scroll', function () { if (!smooth.raf) { smooth.cur = smooth.target = W.scrollY; } }, { passive: true });
+  W.addEventListener('wheel', function () { if (smooth.tween) halt(); }, { passive: true });
   ['touchstart', 'pointerdown'].forEach(function (ev) {
-    W.addEventListener(ev, function (e) { if (smooth.tween && !(e.target.closest && e.target.closest('a, button'))) { cancelAnimationFrame(smooth.raf); halt(); } }, { passive: true });
+    W.addEventListener(ev, function (e) { if (smooth.tween && !(e.target.closest && e.target.closest('a, button'))) halt(); }, { passive: true });
   });
+  D.addEventListener('keydown', function (e) { if (smooth.tween && /^(Arrow|Page|Home|End| )/.test(e.key)) halt(); });
+
+  var restT = 0, waiting = [];
+  function rest() {
+    PF.scrolling = false;
+    var w = waiting; waiting = [];
+    w.forEach(function (fn) { (W.requestIdleCallback || setTimeout)(fn, { timeout: 600 }); });
+  }
+  PF.scrolling = false;
+  D.addEventListener('scroll', function () { PF.scrolling = true; clearTimeout(restT); restT = setTimeout(rest, 130); }, { passive: true, capture: true });
+  // heavy one-time work (building a 3D scene) waits until the page rests
+  PF.whenStill = function (fn) { if (PF.scrolling) waiting.push(fn); else (W.requestIdleCallback || setTimeout)(fn, { timeout: 600 }); };
+  // lowers a scene's resolution step by step when this computer cannot draw it at the screen's rate
+  var bestDt = 1 / 60;
+  PF.adapt = function (renderer, ratio, resize) {
+    var sum = 0, n = 0;
+    return function (dt) {
+      sum += dt; n++;
+      if (n < 50) return;
+      var avg = sum / n; sum = n = 0;
+      bestDt = Math.max(1 / 120, Math.min(bestDt, avg));
+      if (avg > bestDt * 1.35 && ratio > 1) { ratio = Math.max(1, ratio * 0.82); renderer.setPixelRatio(ratio); resize(); }
+    };
+  };
+
   PF.scrollTo = function (y, el) {
     var to = clampY(y);
     if (PF.reduced) { W.scrollTo(0, to); return; }
     var from = W.scrollY, dist = Math.abs(to - from);
     if (dist < 2) return;
-    smooth.cur = from;
+    halt();
     smooth.tween = { from: from, to: to, el: el || null, t0: performance.now(), dur: Math.min(1500, Math.max(560, 380 + Math.sqrt(dist) * 14)) };
-    run();
+    smooth.raf = requestAnimationFrame(loop);
   };
   PF.scrollToEl = function (el) { PF.scrollTo(elTop(el), el); };
   D.addEventListener('click', function (e) {
@@ -302,7 +267,9 @@
       tl.style.setProperty('--tl', k.toFixed(3));
       items.forEach(function (it) { it.classList.toggle('lit', it.getBoundingClientRect().top + 30 < mid); });
     };
-    W.addEventListener('scroll', function () { if (!tlTick) { tlTick = true; requestAnimationFrame(tlUpdate); } }, { passive: true });
+    var tlSeen = false;
+    PF.onView(tl, function (v) { tlSeen = v; if (v) tlUpdate(); });
+    W.addEventListener('scroll', function () { if (tlSeen && !tlTick) { tlTick = true; requestAnimationFrame(tlUpdate); } }, { passive: true });
     tlUpdate();
   }
 

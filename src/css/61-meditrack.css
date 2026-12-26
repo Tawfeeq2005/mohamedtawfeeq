@@ -1,0 +1,55 @@
+/* MediTrack: the card on the main page and the project sub-page (#meditrack). */
+.case-demo{margin-top:0}
+.appc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:16px;padding:clamp(12px,1.8vw,20px)}
+.appc-cover{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.appc-cover img{width:100%;height:auto;transition:transform .6s var(--ease-out)}
+.appc-cover:hover img{transform:scale(1.025)}
+.appc-visual{display:grid;gap:10px}
+.appc-thumbs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.appc-thumbs .case-thumb{aspect-ratio:3/4}
+.appc-thumbs img{object-position:50% 0}
+.appc-body{display:grid;gap:14px;padding:clamp(4px,1vw,12px)}
+.appc-title{font:800 clamp(1.6rem,2.7vw,2.1rem)/1.08 var(--font-display);letter-spacing:-.03em}
+.appc-text{display:grid;gap:14px;color:var(--ink-2)}
+.appc .tags,.appc .btn-row{margin-top:0}
+@media (max-width:980px){.appc{grid-template-columns:1fr}}
+
+.mt-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,2.6vw,32px);align-items:start}
+.mt-side{display:grid;gap:14px}
+.mt-side .btn-row{margin:0}
+.mt-video{margin:0;display:grid;gap:8px}
+.mt-video video{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#0B4F5C}
+.mt-video figcaption{font-size:.84rem;color:var(--ink-3)}
+.mt-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}
+.mt-facts li{display:grid;gap:4px;align-content:start;padding:14px;background:var(--surface-solid)}
+.mt-facts b{font:800 clamp(1.25rem,2.2vw,1.6rem)/1.1 var(--font-display);letter-spacing:-.02em}
+.mt-facts span{font-size:.84rem;line-height:1.4;color:var(--ink-2)}
+.mt-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mt-cards.mt-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mt-card{padding:20px;display:grid;gap:8px;align-content:start}
+.mt-card h3{font:700 1.12rem/1.3 var(--font-display)}
+.mt-card .prose{font-size:.95rem}
+.mt-jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mt-sec{display:grid;gap:14px;min-width:0;scroll-margin-top:76px;padding-top:clamp(10px,2vw,22px)}
+.mt-sec:focus{outline:none}
+.mt-sec>h3{font:800 clamp(1.3rem,2.4vw,1.75rem)/1.15 var(--font-display);letter-spacing:-.025em}
+.mt-sec>h4{margin-top:6px;font:700 1rem/1.3 var(--font-display);letter-spacing:0}
+.mt-sec .prose{min-width:0}
+.mt-sec .prose>p,.mt-sec .prose>ol{max-width:74ch}
+.mt-sec .table-wrap{min-width:0;background:var(--surface-solid)}
+.mt-draws{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.mt-draw{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in}
+.mt-draw img{width:100%;height:auto}
+.mt-shots{list-style:none;margin:0;padding:2px 2px 12px;display:grid;grid-auto-flow:column;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin}
+.mt-shots.tall{grid-auto-columns:clamp(148px,19%,200px)}
+.mt-shots.wide{grid-auto-columns:clamp(260px,40%,440px)}
+.mt-shots li{display:grid;gap:8px;align-content:start;scroll-snap-align:start}
+.mt-shots p{font-size:.82rem;line-height:1.4;color:var(--ink-2)}
+.mt-shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
+.mt-shot img{width:100%;height:auto}
+.mt-docs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mt-doc{display:grid;grid-template-columns:auto 1fr;gap:12px;height:100%;padding:16px;color:var(--ink);text-decoration:none}
+.mt-doc .ic{color:var(--accent)}
+.mt-doc span{display:grid;gap:4px;align-content:start}
+.mt-doc span span{font-size:.84rem;line-height:1.45;color:var(--ink-2)}
+@media (max-width:900px){.mt-top,.mt-cards,.mt-cards.mt-three,.mt-docs{grid-template-columns:1fr}}

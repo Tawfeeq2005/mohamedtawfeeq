@@ -56,6 +56,23 @@ I submitted a conference paper on the construction and clinical use of the dual-
 - Remote patient monitoring
 - Biomedical signal processing
 
+## MediTrack
+kind: app
+subtitle: Maintenance planner for hospital machines
+status: Prototype, testing in progress
+period: Personal project, December 2026 to present
+cover: img/projects/meditrack/01_project_card_1200x630.png = MediTrack on two phones: alert list and fault report
+photos: img/projects/meditrack/02_phone_alerts.png = Alert list of the engineer, sorted by urgency; img/projects/meditrack/03_phone_deadline.png = One part with its deadline and the reason for the date; img/projects/meditrack/04_phone_report_a_fault.png = Fault report. A patient is connected, so the app asks for a backup machine first; img/projects/meditrack/05_phone_record_work.png = Work record with date, serial number and test result
+tags: Medical equipment management, Preventive maintenance, Web app, PostgreSQL, Role-based access, AI-assisted development
+note: Student prototype with sample data. It manages machines and does not diagnose, treat or monitor patients. Not used in a hospital yet.
+
+Hospital machines contain sensors, filters and batteries that must be changed on time. MediTrack works out the next date for each part, shows it to the right person and takes fault reports from nurses. Prototype, designed and built with AI-assisted tools.
+
+- The earliest date counts: by time, by hours of use or by the printed expiry.
+- Five roles, and each one sees its own work.
+- A fault report first asks whether a patient is connected.
+- 215 of 215 automatic checks passed on 26 December 2026.
+
 ## AI-based predictive gait analytics
 kind: other
 status: Completed

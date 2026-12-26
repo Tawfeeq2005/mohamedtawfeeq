@@ -172,7 +172,8 @@
     try {
       renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !lite, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { stage.querySelector('.scene-loading').textContent = '3D needs WebGL, which this browser has turned off.'; return; }
-    renderer.setPixelRatio(Math.min(W.devicePixelRatio || 1, lite ? 1.25 : 1.75));
+    var ratio = Math.min(W.devicePixelRatio || 1, lite ? 1.25 : 1.75);
+    renderer.setPixelRatio(ratio);
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -237,10 +238,12 @@
     }
     resize();
     if ('ResizeObserver' in W) new ResizeObserver(resize).observe(stage); else W.addEventListener('resize', resize);
-    var clock = new T.Clock(false), t = 0, raf = 0, on = false;
+    var clock = new T.Clock(false), t = 0, raf = 0, on = false, adapt = PF.adapt(renderer, ratio, resize);
     function frame() {
       raf = requestAnimationFrame(frame);
-      var dt = Math.min(clock.getDelta(), 0.05);
+      if (PF.scrolling && !orbit.dragging) { clock.getDelta(); return; }   // the picture moves with the page; drawing it again would only slow the scroll
+      var real = clock.getDelta(), dt = Math.min(real, 0.05);
+      if (real < 0.2) adapt(real);
       t += dt;
       orbit.update(dt);
       if (api.update) api.update(dt, t);
@@ -289,7 +292,7 @@
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
-      loadThree().then(function (T) { boot(st, T); }, function () { var l = st.querySelector('.scene-loading'); if (l) l.textContent = 'The 3D model could not load.'; });
+      loadThree().then(function (T) { PF.whenStill(function () { boot(st, T); }); }, function () { var l = st.querySelector('.scene-loading'); if (l) l.textContent = 'The 3D model could not load.'; });
     }, { rootMargin: '120% 0px' });
     io.observe(st);
   });

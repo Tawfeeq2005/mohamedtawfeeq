@@ -308,6 +308,10 @@ ICONS = {
     'cut': '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6 20 18M8.6 15.4 20 6"/>',
     'hand': '<path d="M8 13V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V5.5a1.5 1.5 0 0 1 3 0V12V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.4a6 6 0 0 1-4.9-2.6L4.9 14.6a1.6 1.6 0 0 1 2.6-1.9z"/>',
     'target': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    'bell': '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+    'chart': '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>',
+    'list': '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    'alert': '<path d="M12 4 21 19.5H3z"/><path d="M12 10v4M12 17h.01"/>',
     'reset': '<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/>',
     'whatsapp': '<path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/>',
 }
@@ -451,9 +455,9 @@ def render_hero():
 </figure>''' % (img(SITE['portrait'], 'Portrait of ' + SITE['name'], 'pt-img', lazy=False), icon('heart'))
     cta = ('<div class="hero-cta">'
            '<a class="btn btn-primary" href="%s" download>%s<span>Download CV</span></a>'
-           '<a class="btn" href="%s">%s<span>Email me</span></a>'
-           '<a class="btn btn-icon" href="%s" target="_blank" rel="noopener" aria-label="LinkedIn profile">%s</a>'
-           '<a class="btn btn-icon" href="%s" target="_blank" rel="noopener" aria-label="Message on WhatsApp">%s</a></div>'
+           '<a class="btn btn-brand btn-mail" href="%s">%s<span>Email me</span></a>'
+           '<a class="btn btn-icon btn-li" href="%s" target="_blank" rel="noopener" aria-label="LinkedIn profile">%s</a>'
+           '<a class="btn btn-icon btn-brand btn-wa" href="%s" target="_blank" rel="noopener" aria-label="Message on WhatsApp">%s</a></div>'
            % (asset(SITE['resume']), icon('download'), mailto(), icon('mail'), SITE['linkedin'], icon('linkedin'), wa_link(), icon('whatsapp')))
     return '''
 <section id="home" class="hero" aria-labelledby="home-title" data-nav="Home">
@@ -820,6 +824,138 @@ def project_art(kind):
     return arts.get(kind, '')
 
 
+def render_app_card(b):
+    """MediTrack on the main page: cover, short text and the ways in (project page, live demo, live app)."""
+    m = parse('meditrack.md').front
+    cov_p, cov_c = photo_list(b.get('cover'))[0]
+    pre = re.sub(r'^- .*$', '', b.body, flags=re.M).strip()
+    shots = ''.join('<li><button type="button" class="case-thumb"%s>%s</button></li>' % (lb_attrs('meditrack-card', p, c, 'MediTrack, prototype. The real app with invented data.'), img(p, c, use_thumb=True))
+                    for p, c in photo_list(b.get('photos')))
+    return """
+<article class="appc spot" id="meditrack-card" aria-labelledby="meditrack-title">
+  <div class="appc-visual">
+    <a class="appc-cover" href="#meditrack" data-sub="meditrack" aria-label="Open the MediTrack project page">%s</a>
+    <ul class="appc-thumbs" aria-label="Screens of the app">%s</ul>
+  </div>
+  <div class="appc-body">
+    <p class="case-status"><span class="status s-doing">%s</span><span>%s</span></p>
+    <h3 id="meditrack-title" class="appc-title">%s</h3>
+    <p class="case-sub">%s</p>
+    <div class="appc-text">%s%s</div>
+    <ul class="tags">%s</ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#meditrack" data-sub="meditrack"><span>See the whole project</span>%s</a>
+      <a class="btn" href="#demos" data-sub="demos" data-demo="meditrack">%s<span>Try the simulation</span></a>
+      <a class="btn" href="%s" target="_blank" rel="noopener">%s<span>Open the live app</span></a>
+    </div>
+    <div class="safety">%s<p>%s</p></div>
+  </div>
+</article>""" % (img(cov_p, cov_c, 'appc-img'), shots, e(b.get('status')), e(b.get('period')), e(b.title), e(b.get('subtitle')), md(pre), ul(items(b.body), 'checks'),
+                 chips(csv(b.get('tags')), 'tag'), icon('right'), icon('play'), e(m['live']), icon('external'), icon('alert'), inline(b.get('note')))
+
+
+def video_fig(path, poster, caption):
+    return ('<figure class="mt-video"><video controls muted playsinline preload="none" poster="%s"><source src="%s" type="video/mp4">Your browser cannot play this video.</video><figcaption>%s</figcaption></figure>'
+            % (asset(poster), asset(path), inline(caption)))
+
+
+def render_meditrack_page():
+    """The whole MediTrack project on its own sub-page (#meditrack), from content/meditrack.md."""
+    d = parse('meditrack.md')
+    f = d.front
+    meta = 'MediTrack, prototype. The real app with invented data.'
+    facts = ''.join('<li><b>%s</b><span>%s</span></li>' % tuple(map(e, pipes(x)[:2])) for x in items(d.block('In numbers').body))
+    def group(name, cls):
+        return '<div class="%s">%s</div>' % (cls, ''.join('<article class="mt-card spot"><h3>%s</h3><div class="prose">%s</div></article>' % (e(b.title), md(b.body))
+                                                          for b in d.blocks if b.get('group') == name))
+    keyed = [b for b in d.blocks if b.get('key')]
+    jump = ''.join('<li><button type="button" class="filter" data-jump="%s">%s</button></li>' % (e(b.get('key')), e(b.get('nav') or b.title)) for b in keyed)
+    jump += ''.join('<li><button type="button" class="filter" data-jump="%s">%s</button></li>' % x for x in (('mt-screens', 'Screens'), ('mt-docs', 'Documents')))
+    secs = {}
+    for b in keyed:
+        pics = ''.join('<button type="button" class="mt-draw"%s>%s<span class="zoom-pill">%s Enlarge</span></button>'
+                       % (lb_attrs('meditrack-drawings', p, c, 'MediTrack, prototype.'), img(p, c), icon('expand')) for p, c in photo_list(b.get('images')))
+        secs[b.get('key')] = ('<section class="mt-sec" id="%s" tabindex="-1"><h3>%s</h3><div class="prose">%s</div>%s</section>'
+                              % (e(b.get('key')), e(b.title), md(b.body), '<div class="mt-draws">%s</div>' % pics if pics else ''))
+    def rail(title, cls):
+        b = d.block(title)
+        shots = ''.join('<li><button type="button" class="mt-shot"%s>%s</button><p>%s</p></li>' % (lb_attrs('meditrack-screens', p, c, meta), img(p, c, use_thumb=True), e(c))
+                        for p, c in photo_list(b.get('photos')))
+        return '<h4>%s</h4><ul class="mt-shots %s" tabindex="0" aria-label="%s">%s</ul>' % (e(title), cls, e(title), shots)
+    docs = ''
+    for x in items(d.block('Documents').body):
+        p, t, s = pipes(x)
+        docs += ('<li><a class="mt-doc spot" href="%s" target="_blank" rel="noopener">%s<span><b>%s</b><span>%s</span></span></a></li>' % (asset(p), icon('doc'), e(t), e(s)))
+    order = ''.join(secs[k] for k in ('mt-deadline', 'mt-roles', 'mt-hood', 'mt-story', 'mt-tests', 'mt-problems', 'mt-why'))
+    inner = """
+<div class="mt-top">
+  %s
+  <div class="mt-side">
+    <ul class="mt-facts">%s</ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#demos" data-sub="demos" data-demo="meditrack">%s<span>Try the simulation</span></a>
+      <a class="btn" href="%s" target="_blank" rel="noopener">%s<span>Open the live app</span></a>
+    </div>
+    <p class="fine">%s</p>
+  </div>
+</div>
+%s
+<nav class="mt-jump" aria-label="On this page"><ul>%s</ul></nav>
+%s
+%s
+%s
+<section class="mt-sec" id="mt-screens" tabindex="-1"><h3>Every screen</h3>%s%s%s</section>
+<section class="mt-sec" id="mt-docs" tabindex="-1"><h3>Documents</h3><ul class="mt-docs">%s</ul></section>
+<div class="safety">%s<p>%s</p></div>""" % (
+        video_fig(f['video'], f['video_poster'], f['video_caption']), facts, icon('play'), e(f['live']), icon('external'), inline(f['live_note']),
+        group('idea', 'mt-cards'), jump, order, group('limits', 'mt-cards'), group('mine', 'mt-cards mt-three'),
+        rail('Screens on a computer', 'wide'), rail('Screens on a phone', 'tall'), video_fig(f['tour'], f['tour_poster'], f['tour_caption']),
+        docs, icon('alert'), inline(f['note']))
+    subpage(f['id'], f['crumb'], f['title'], f['lede'], inner, 'Projects')
+
+
+def render_demos_page():
+    """Second page: a live simulation with a dashboard for each project (#demos). The logic is in 44- and 45-*.js."""
+    d = parse('demos.md')
+    f = d.front
+    tabs, panels = '', ''
+    for i, b in enumerate(d.blocks):
+        k = b.get('key')
+        pre, parts = subs(b.body)
+        P = {p.title: p for p in parts}
+        tabs += ('<button type="button" role="tab" id="tab-demo-%s" aria-controls="panel-demo-%s" aria-selected="%s" data-tab="demo-%s">%s<span>%s</span></button>'
+                 % (k, k, 'true' if i == 0 else 'false', k, icon('list' if k == 'meditrack' else 'pulse'), e(b.get('tab'))))
+        if k == 'meditrack':
+            stage = ('<div class="mtd" data-mt-demo data-icon="%s"><noscript>This simulation needs JavaScript.</noscript></div>' % asset('img/projects/meditrack/12_app_icon_512.png'))
+            tips = '<div class="demo-tips"><h4>Try this</h4><ol>%s</ol></div>' % ''.join('<li>%s</li>' % inline(x) for x in items(P['Try this'].body))
+        else:
+            presets = ''.join('<button type="button" class="filter%s" data-np-set="%s" aria-pressed="%s">%s</button>' % (' on' if n == 0 else '', v, 'true' if n == 0 else 'false', t)
+                              for n, (v, t) in enumerate((('72,14', 'Resting'), ('104,22', 'After a walk'), ('64,8', 'Slow breathing'))))
+            stage = """<div class="npd" data-np-demo>
+  <div class="npd-screen">
+    <div class="npd-head"><span class="npd-tag">Simulated signals</span><button type="button" class="npd-btn" data-np-play aria-pressed="true">%s<span>Pause</span></button></div>
+    <div class="npd-lane"><div class="npd-plot"><p>Pulse, fingertip</p><canvas data-np-pulse role="img" aria-label="Simulated pulse wave, moving"></canvas></div><div class="npd-num np-a"><b data-np-hr>72</b><span>beats per minute</span></div></div>
+    <div class="npd-lane"><div class="npd-plot"><p>Breath, face mask</p><canvas data-np-breath role="img" aria-label="Simulated breathing wave, moving"></canvas></div><div class="npd-num np-b"><b data-np-br>14</b><span>breaths per minute</span></div></div>
+    <div class="npd-trends">
+      <figure><figcaption><span>Pulse rate, last 60 seconds</span><b data-np-hr-at></b></figcaption><canvas data-np-hr-trend role="img" aria-label="Simulated pulse rate over the last 60 seconds"></canvas></figure>
+      <figure><figcaption><span>Breathing rate, last 60 seconds</span><b data-np-br-at></b></figcaption><canvas data-np-br-trend role="img" aria-label="Simulated breathing rate over the last 60 seconds"></canvas></figure>
+    </div>
+  </div>
+  <div class="npd-ctrl">
+    <div class="filters" role="group" aria-label="Example">%s</div>
+    <label class="npd-range"><span>Pulse <b data-np-hr-out>72</b> per minute</span><input type="range" min="50" max="140" value="72" data-np-hr-in></label>
+    <label class="npd-range"><span>Breaths <b data-np-br-out>14</b> per minute</span><input type="range" min="6" max="30" value="14" data-np-br-in></label>
+  </div>
+</div>""" % (icon('pause'), presets)
+            tips = '<div class="demo-tips"><h4>How to read it</h4><ul>%s</ul></div>' % ''.join('<li>%s</li>' % leadin(inline(x)) for x in items(P['How to read it'].body))
+        panels += ('<section class="demo-panel" role="tabpanel" id="panel-demo-%s" aria-labelledby="tab-demo-%s"%s><header class="demo-head"><h3>%s</h3><p>%s</p></header>%s%s<div class="safety">%s<p>%s</p></div>%s</section>'
+                   % (k, k, '' if i == 0 else ' hidden', e(b.get('headline')), inline(pre), stage, tips, icon('alert'), inline(P['Note'].body),
+                      '<div class="btn-row"><a class="btn" href="#meditrack" data-sub="meditrack"><span>See the whole project</span>%s</a></div>' % icon('right') if k == 'meditrack'
+                      else '<div class="btn-row"><a class="btn" href="#projects"><span>Back to the project</span>%s</a></div>' % icon('right')))
+    subpage(f['id'], f['crumb'], f['title'], f['lede'], '<div class="tabs demo-tabs" role="tablist" aria-label="Projects">%s</div>%s' % (tabs, panels), 'Projects')
+    return cards_row([sub_card(f['id'], f['title'], f['card'], 'Open the demos', f['image'])])
+
+
 def render_projects():
     d = parse('projects.md')
     ideas = parse('ideas.md')
@@ -860,6 +996,7 @@ def render_projects():
     <div class="case-cols">%s%s</div>
     <div class="case-cols">%s%s</div>
     <div class="case-next">%s</div>
+    <div class="btn-row case-demo"><a class="btn btn-primary" href="#demos" data-sub="demos" data-demo="nasopulse">%s<span>Try the simulation</span></a></div>
     <div class="progress-block">
       <div class="progress-head"><h4>Progress</h4><span><b>%d%%</b> complete</span></div>
       <div class="progress-bar" role="progressbar" aria-valuenow="%d" aria-valuemin="0" aria-valuemax="100" aria-label="Project progress"><span style="--p:%d%%"></span></div>
@@ -871,7 +1008,7 @@ def render_projects():
 </article>''' % (lb_attrs('nasopulse', main_p, main_c, meta), img(main_p, main_c, 'case-img', lazy=False), icon('expand'), e(main_c),
                  lb_attrs('nasopulse', draw_p, draw_c, meta), img(draw_p, draw_c, 'case-img'), e(draw_c), thumbs,
                  e(a.get('status')), e(a.get('period')), e(a.title), e(a.get('subtitle')), md(pre), chips(csv(a.get('tags')), 'tag'),
-                 col('The problem'), col('What we built'), col('My part'), col('What I learned'), col('What is next'),
+                 col('The problem'), col('What we built'), col('My part'), col('What I learned'), col('What is next'), icon('play'),
                  pct, pct, pct, ul(prog), e(a.get('team')), e(a.get('supervisor')), icon('award'), inline(a.get('note')))
     en = d.block('Enclosure design')
     encl = ''
@@ -924,7 +1061,10 @@ def render_projects():
 </div>''' % (idea_cards, e(wwm.title), inline(wwm.get('headline')), icon('briefcase'), mailto('Collaboration idea'), icon('mail'))
     IDEAS['html'] = ideas_html
     bion = ''.join(render_bionic(b) for b in d.blocks if b.get('kind') == 'bionic')
-    return section(d, case + paper + encl + bion + '<div class="block-head"><h3 class="sub-title">Other projects</h3></div><div class="proj-grid">%s</div>' % others, 'featured')
+    app = ''.join(render_app_card(b) for b in d.blocks if b.get('kind') == 'app')
+    render_meditrack_page()
+    demos = render_demos_page()
+    return section(d, case + paper + encl + app + demos + bion + '<div class="block-head"><h3 class="sub-title">Other projects</h3></div><div class="proj-grid">%s</div>' % others, 'featured')
 
 
 IDEAS = {}
@@ -1371,6 +1511,7 @@ def main():
         html_out = html_out.replace('<link rel="stylesheet" href="assets/site.css">', '<style>%s</style>' % css_in)
         html_out = html_out.replace('<script src="assets/app.js" defer></script>',
                                     '<script type="text/plain" id="three-src">%s</script><script>%s</script>' % (three, js.replace('</script', '<\\/script')))
+        html_out = html_out.replace('src="assets/video/', 'src="%sassets/video/' % SITE['site_url'])
         html_out = sub_assets(html_out)
         html_out = html_out.replace('<script type="text/plain" id="three-src">',
                                     '<script type="application/json" id="asset-map">%s</script><script type="text/plain" id="three-src">' % json.dumps(amap), 1)

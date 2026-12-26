@@ -44,10 +44,10 @@ ul.checks>li::before{content:"";position:absolute;left:0;top:.18em;width:20px;he
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- cards: Liquid Glass with a pointer light ----------
-   The card blurs and tints what is behind it, its inner edge catches light from the pointer (--lx/--ly, set in 42-glass.js),
+   The card tints the soft light behind it (no backdrop blur: there is only a smooth gradient there, and dozens of
+   blurs made scrolling slow on laptops), its inner edge catches light from the pointer (--lx/--ly, set in 42-glass.js),
    and hovering adds a soft specular sheen plus the accent glow where the pointer is. */
 .spot{position:relative;border:1px solid var(--glass-line);background:transparent;border-radius:var(--r);isolation:isolate;
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.7);backdrop-filter:blur(var(--glass-blur)) saturate(1.7);
   box-shadow:inset calc(var(--lx,.7) * 1.2px) calc(var(--ly,.7) * 1.2px) 0 -.2px var(--rim-hi),inset calc(var(--lx,.7) * -1px) calc(var(--ly,.7) * -1px) 0 -.2px var(--rim-lo),inset calc(var(--lx,.7) * 10px) calc(var(--ly,.7) * 14px) 22px -18px var(--sheen),var(--glass-drop);
   transition:box-shadow .5s var(--ease-out),border-color .3s}
 .spot::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .4s;
@@ -139,6 +139,12 @@ dialog[open]{animation:dlg .28s var(--ease-out)}
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:300;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease-out);box-shadow:var(--shadow-2)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* contact actions in their own colours: e-mail red, WhatsApp green (#1DAA61, dark enough for a white icon) */
+.btn-mail{background:#D93025;border-color:#D93025;color:#fff}
+.btn-mail:hover{background:#B9261C;border-color:#B9261C;color:#fff}
+.btn-wa{background:#1DAA61;border-color:#1DAA61;color:#fff}
+.btn-wa:hover{background:#158A4D;border-color:#158A4D;color:#fff}
 
 /* LinkedIn action: brand blue with a slow sheen so it reads as the call to action */
 .btn-li{position:relative;overflow:hidden;isolation:isolate;background:var(--li);border-color:var(--li);color:#fff;box-shadow:0 10px 22px -12px rgba(10,102,194,.75)}

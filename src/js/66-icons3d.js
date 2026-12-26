@@ -70,6 +70,7 @@
       ic.ctx.drawImage(gl, 0, 0);
     }
     function frame() {
+      if (PF.scrolling) { clock.getDelta(); raf = requestAnimationFrame(frame); return; }
       var dt = Math.min(clock.getDelta(), 0.05);
       t += dt;
       var any = false;

@@ -12,12 +12,15 @@ icon: gauge
 - Functional and flow checks
 - Dimensional inspection
 - CNC machine operation
+- Medical equipment management
+- Preventive maintenance planning
 
 ## Regulatory and documentation
 icon: doc
 - Indian Medical Device Rules 2017
 - Good Documentation Practices (GDP)
 - Technical report writing
+- Functions, risks and intended use for a hospital tool
 
 ## Hardware and embedded
 icon: chip
@@ -35,6 +38,8 @@ icon: code
 - Microsoft Excel
 - C and Python (coursework)
 - SolidWorks (learning)
+- Testing and putting a web app online
+- AI-assisted development
 
 ## Equipment worked with
 icon: pulse

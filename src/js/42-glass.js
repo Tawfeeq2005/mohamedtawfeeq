@@ -13,6 +13,7 @@
     PF.$$('.spot').forEach(function (el) { io.observe(el); });
     function light() {
       raf = 0;
+      if (PF.scrolling) return;
       vis.forEach(function (el) {
         var r = el.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1;
         // nearer cards get a stronger, more directional edge light
@@ -22,7 +23,6 @@
       });
     }
     D.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(light); }, { passive: true });
-    W.addEventListener('scroll', function () { if (px >= 0 && !raf) raf = requestAnimationFrame(light); }, { passive: true });
   }
 
   /* ---------- liquid press ---------- */

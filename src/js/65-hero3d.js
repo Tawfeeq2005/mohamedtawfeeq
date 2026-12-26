@@ -37,7 +37,8 @@
   function init(T) {
     var renderer;
     try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return; }
-    renderer.setPixelRatio(Math.min(W.devicePixelRatio || 1, PF.lite ? 1.25 : 2));
+    var ratio = Math.min(W.devicePixelRatio || 1, PF.lite ? 1.25 : 1.75);
+    renderer.setPixelRatio(ratio);
     renderer.outputEncoding = T.sRGBEncoding;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -210,6 +211,7 @@
     var rt;
     W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { place(); kick(); }, 120); });
 
+    var adapt = PF.adapt(renderer, ratio, function () { place(); });
     var clock = new T.Clock(false), t = 0, raf = 0, on = false, vis = true, sp = 0, spx = 0, spy = 0;
     function step(dt) {
       t += dt;
@@ -253,7 +255,10 @@
     }
     function frame() {
       raf = requestAnimationFrame(frame);
-      step(Math.min(clock.getDelta(), 0.05));
+      if (PF.scrolling && !drag) { clock.getDelta(); return; }
+      var real = clock.getDelta();
+      if (real < 0.2) adapt(real);
+      step(Math.min(real, 0.05));
       renderer.render(scene, camera);
       if (PF.reduced && !drag && Math.abs(rot.vy) < 0.01 && rot.idle > 4 && !ITEMS.some(function (it) { return it.boost > 0.05; })) stop();
     }
