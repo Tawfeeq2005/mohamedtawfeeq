@@ -1,0 +1,22 @@
+dist/
+dist-single/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+portfolio-site.zip
+
+# Local only, never in the public repo
+.handoff/
+NasoPulse_update_draft.md
+content/pending.md
+content/private/
+src/private/
+# Old stethoscope documents (no longer on the site; may carry register numbers)
+assets/docs/report.pdf
+assets/docs/review.pdf
+assets/img/docs/
+assets/thumbs/img/docs/
+assets/img/slides/slide-*.jpg
+assets/thumbs/img/slides/
+assets/img/projects/auscultai-dashboard.jpg
+assets/thumbs/img/projects/auscultai-dashboard.webp

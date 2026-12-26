@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "C:/Users/HP/AppData/Local/Python/bin/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "dist"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "portfolio-single",
+      "runtimeExecutable": "C:/Users/HP/AppData/Local/Python/bin/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--directory",
+        "dist-single"
+      ],
+      "port": 8766
+    }
+  ]
+}

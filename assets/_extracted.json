@@ -1,0 +1,2273 @@
+{
+ "PF": {
+  "assets": {
+   "cert_simulink": "img/certs/simulink.jpg",
+   "cert_excel": "img/certs/excel.jpg",
+   "cert_crypto": "img/certs/crypto.jpg",
+   "cert_mehtas": "img/certs/mehtas.jpg",
+   "cert_henosis": "img/certs/henosis.jpg",
+   "cert_dl": "img/certs/dl.jpg",
+   "cert_coding": "img/certs/coding.jpg",
+   "cert_tryeng": "img/certs/tryeng.jpg",
+   "cert_sdg": "img/certs/sdg.jpg",
+   "cert_mdr": "img/certs/mdr.jpg",
+   "cert_gdp": "img/certs/gdp.jpg",
+   "cert_cloudi5": "img/certs/cloudi5.jpg",
+   "dash": "img/projects/auscultai-dashboard.jpg",
+   "ph_ecg": "img/hospital/ecg.jpg",
+   "ph_gas": "img/hospital/gas.jpg",
+   "ph_syringe": "img/hospital/syringe.jpg",
+   "ph_drager": "img/hospital/drager.jpg",
+   "ph_monitor": "img/hospital/monitor.jpg",
+   "ph_defib": "img/hospital/defib.jpg",
+   "ph_notes": "img/hospital/notes.jpg",
+   "ph_nk1": "img/hospital/nk1.jpg",
+   "ph_nk2": "img/hospital/nk2.jpg",
+   "cert_matlab": "img/certs/matlab.jpg",
+   "cert_deloitte": "img/certs/deloitte.jpg",
+   "cert_datasci": "img/certs/datasci.jpg",
+   "cert_roadsafety": "img/certs/roadsafety.jpg"
+  },
+  "eq": [
+   {
+    "id": "eq1",
+    "name": "Mechanical Ventilator",
+    "cat": "Respiratory",
+    "dept": "ICU / Respiratory Care",
+    "purpose": "Supports or controls a patient's breathing by delivering a prescribed mixture of air and oxygen through a breathing circuit.",
+    "principle": "A ventilator uses a controlled gas-delivery system. A blower or compressed-gas supply generates flow and pressure, while electronic valves and sensors regulate inspiration and expiration. The control system monitors pressure, flow and volume and displays waveforms and alarms. The exact ventilation mode determines how breaths are delivered.",
+    "components": [
+     "Gas/air inlet and oxygen inlet",
+     "Blower or gas-mixing system",
+     "Inspiratory and expiratory valves",
+     "Breathing circuit and patient interface",
+     "Flow and pressure sensors",
+     "Humidifier (where fitted)",
+     "Display, control panel and alarm system",
+     "Power supply and battery"
+    ],
+    "maint": [
+     "Inspect the housing, power cable and connectors before use.",
+     "Check the breathing circuit for cracks, loose joints and water accumulation.",
+     "Inspect and replace filters according to the manufacturer’s schedule.",
+     "Verify alarm operation and perform the prescribed pre-use self-test.",
+     "Check battery condition and charging status.",
+     "Use approved cleaning and disinfection procedures; do not immerse electronic parts.",
+     "Performance verification must be completed by trained personnel using suitable test equipment."
+    ],
+    "specs": [
+     [
+      "Ventilation mode",
+      "Model dependent"
+     ],
+     [
+      "Set tidal volume",
+      "Example: 450 mL"
+     ],
+     [
+      "Set respiratory rate",
+      "Example: 14 breaths/min"
+     ],
+     [
+      "PEEP",
+      "Example: 5 cmH₂O"
+     ],
+     [
+      "FiO₂",
+      "Example: 40%"
+     ],
+     [
+      "Rated supply",
+      "Check equipment nameplate"
+     ]
+    ],
+    "trouble": [
+     [
+      "High-pressure alarm",
+      "Check for kinked tubing, obstruction, secretions or patient/circuit issues; clinical staff assess the patient first."
+     ],
+     [
+      "Low-pressure / disconnection alarm",
+      "Check circuit connections, cuff/interface and leaks."
+     ],
+     [
+      "Low tidal volume",
+      "Check leaks, settings and circuit condition; escalate clinically."
+     ],
+     [
+      "Power failure",
+      "Check mains connection and battery status; follow emergency backup procedure."
+     ],
+     [
+      "Oxygen supply alarm",
+      "Check the wall supply/cylinder connection and supply pressure."
+     ]
+    ],
+    "readings": [
+     [
+      "Displayed mode",
+      "SIMV-VC (example)"
+     ],
+     [
+      "Tidal volume",
+      "450 mL"
+     ],
+     [
+      "Respiratory rate",
+      "14 breaths/min"
+     ],
+     [
+      "PEEP",
+      "5 cmH₂O"
+     ],
+     [
+      "FiO₂",
+      "40%"
+     ],
+     [
+      "Peak pressure",
+      "22 cmH₂O"
+     ],
+     [
+      "SpO₂ (monitor reference)",
+      "97%"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Tidal volume (mL)",
+      "Respiratory rate (/min)",
+      "PEEP (cmH₂O)",
+      "FiO₂ (%)"
+     ],
+     "vals": [
+      450.0,
+      14.0,
+      5.0,
+      40.0
+     ],
+     "ticks": [
+      "446.4",
+      "297.6",
+      "148.8",
+      "0"
+     ]
+    },
+    "photos": [
+     "ph_nk1",
+     "ph_nk2",
+     "ph_drager"
+    ],
+    "obs": "I observed the ventilator display, breathing circuit and humidification arrangement. I noted that the machine uses sensors and control valves to regulate gas delivery and that alarms help staff identify changes in the circuit or ventilation conditions. The sample values shown here are practice values only.",
+    "imaging": false
+   },
+   {
+    "id": "eq2",
+    "name": "Defibrillator",
+    "cat": "Critical care",
+    "dept": "Emergency / ICU / Cardiac Care",
+    "purpose": "Delivers a controlled electrical shock to the heart in selected life-threatening rhythm disturbances, when clinically indicated.",
+    "principle": "A defibrillator stores electrical energy in a capacitor and releases it through paddles or adhesive pads. In a biphasic unit, current flows in two phases. The energy selection, charging and shock delivery are controlled electronically. ECG monitoring and synchronization functions may also be provided.",
+    "components": [
+     "Energy storage capacitor",
+     "Charging and discharge circuit",
+     "Control panel and energy selector",
+     "Defibrillation paddles or adhesive pads",
+     "ECG cable and electrodes",
+     "Display and rhythm analysis system",
+     "Battery and AC power supply",
+     "Printer / event recording (if fitted)"
+    ],
+    "maint": [
+     "Inspect casing, paddles/pads, cables and connectors.",
+     "Check battery charge and mains operation.",
+     "Perform the manufacturer's self-test and scheduled energy-delivery checks using an approved defibrillator analyser.",
+     "Inspect ECG leads and verify waveform display.",
+     "Check alarm, synchronization and printer functions where provided.",
+     "Keep conductive surfaces clean and dry; follow infection-control procedures.",
+     "Only trained and authorized staff should perform functional testing and clinical operation."
+    ],
+    "specs": [
+     [
+      "Waveform",
+      "Biphasic (example)"
+     ],
+     [
+      "Energy range",
+      "Model dependent; check label/manual"
+     ],
+     [
+      "ECG leads",
+      "3-lead / 5-lead / model dependent"
+     ],
+     [
+      "Power",
+      "AC with internal battery (typical)"
+     ],
+     [
+      "Operating modes",
+      "Manual / AED / synchronized, model dependent"
+     ]
+    ],
+    "trouble": [
+     [
+      "Unit does not power on",
+      "Check mains supply, battery seating and battery condition."
+     ],
+     [
+      "Unable to charge",
+      "Check pads/paddles connection, battery and displayed error."
+     ],
+     [
+      "ECG trace absent",
+      "Inspect electrode contact and cable connections."
+     ],
+     [
+      "Poor pad contact warning",
+      "Check pad adhesion and connector; follow device prompts."
+     ],
+     [
+      "Printer not working",
+      "Check paper roll and printer door."
+     ]
+    ],
+    "readings": [
+     [
+      "Selected energy",
+      "150 J (illustrative test display)"
+     ],
+     [
+      "Battery indication",
+      "92%"
+     ],
+     [
+      "ECG lead status",
+      "Connected"
+     ],
+     [
+      "Self-test",
+      "Passed"
+     ],
+     [
+      "Charge status",
+      "Ready"
+     ],
+     [
+      "Pad status",
+      "Connected"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Selected energy (J)",
+      "Battery (%)",
+      "Self-test score (%)"
+     ],
+     "vals": [
+      150.0,
+      92.0,
+      100.0
+     ],
+     "ticks": [
+      "172.5",
+      "115",
+      "57.5",
+      "0"
+     ]
+    },
+    "photos": [
+     "ph_defib"
+    ],
+    "obs": "I identified the energy selector, display, ECG cable and defibrillation pad connections. I learned that the capacitor stores energy before delivery and that self-tests and scheduled analyser checks are important for readiness. The sample energy is not a treatment recommendation.",
+    "imaging": false
+   },
+   {
+    "id": "eq3",
+    "name": "ECG Machine",
+    "cat": "Critical care",
+    "dept": "Cardiology / General Ward",
+    "purpose": "Records the electrical activity of the heart and displays it as an electrocardiogram waveform for clinical interpretation.",
+    "principle": "Electrodes placed on the skin detect small electrical potential differences generated by cardiac depolarization and repolarization. The ECG amplifier increases these signals, filters unwanted interference and displays or prints the waveform. A standard diagnostic ECG commonly records 12 leads using 10 electrodes.",
+    "components": [
+     "Patient electrodes",
+     "Lead wires and patient cable",
+     "Input protection circuit",
+     "Instrumentation amplifier",
+     "Filters and signal processing circuit",
+     "Display / thermal printer",
+     "Control keypad",
+     "Power supply and battery"
+    ],
+    "maint": [
+     "Inspect lead wires for cracks and broken connectors.",
+     "Check electrode clips and cable identification.",
+     "Clean the unit using approved methods.",
+     "Verify paper feed, printer head and display.",
+     "Check battery condition and charging.",
+     "Perform calibration and electrical safety checks as specified by the manufacturer.",
+     "Use appropriate simulator-based performance checks; do not infer diagnostic accuracy from a visual check alone."
+    ],
+    "specs": [
+     [
+      "Recording format",
+      "12-lead (typical diagnostic ECG)"
+     ],
+     [
+      "Paper speed",
+      "25 mm/s (common setting)"
+     ],
+     [
+      "Gain",
+      "10 mm/mV (common setting)"
+     ],
+     [
+      "Sampling rate",
+      "Model dependent"
+     ],
+     [
+      "Power",
+      "AC / rechargeable battery"
+     ]
+    ],
+    "trouble": [
+     [
+      "Baseline wandering",
+      "Check electrode contact, skin preparation and patient movement."
+     ],
+     [
+      "50 Hz interference",
+      "Check grounding, cable routing and nearby electrical interference."
+     ],
+     [
+      "Flat / missing lead",
+      "Check electrode placement and lead-wire connection."
+     ],
+     [
+      "Paper not feeding",
+      "Check paper roll orientation and printer compartment."
+     ],
+     [
+      "Weak waveform",
+      "Check electrode contact and cable condition."
+     ]
+    ],
+    "readings": [
+     [
+      "Heart rate",
+      "78 bpm (simulated)"
+     ],
+     [
+      "Paper speed",
+      "25 mm/s"
+     ],
+     [
+      "Gain",
+      "10 mm/mV"
+     ],
+     [
+      "Lead status",
+      "All connected"
+     ],
+     [
+      "Baseline",
+      "Stable"
+     ],
+     [
+      "Print status",
+      "Normal"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Heart rate (bpm)",
+      "Paper speed (mm/s)",
+      "Gain (mm/mV)"
+     ],
+     "vals": [
+      78.0,
+      25.0,
+      10.0
+     ],
+     "ticks": [
+      "138",
+      "103.5",
+      "69",
+      "34.5",
+      "0"
+     ]
+    },
+    "photos": [
+     "ph_ecg"
+    ],
+    "obs": "I observed the electrode cable arrangement and the printed ECG waveform. I understood that correct electrode contact and patient preparation are essential for reducing artefacts. I also noted the standard paper speed and gain settings shown in the example.",
+    "imaging": false
+   },
+   {
+    "id": "eq4",
+    "name": "Syringe Pump",
+    "cat": "Critical care",
+    "dept": "ICU / Neonatal Care / Operation Theatre",
+    "purpose": "Delivers small volumes of medication or fluid at a controlled rate using a syringe and motor-driven mechanism.",
+    "principle": "A motor-driven lead screw or linear actuator pushes the syringe plunger forward at a programmed rate. The control electronics calculate motor movement to deliver the selected volume over time. Sensors and alarms detect occlusion, syringe placement errors and low battery conditions.",
+    "components": [
+     "Syringe holder and barrel clamp",
+     "Plunger driver / pusher",
+     "Stepper motor and lead screw",
+     "Syringe-size detection system",
+     "Occlusion pressure sensor",
+     "Display and keypad",
+     "Alarm and status indicators",
+     "Battery and power supply"
+    ],
+    "maint": [
+     "Inspect the syringe clamp, pusher and housing for damage.",
+     "Clean the device according to the manufacturer's instructions.",
+     "Check compatible syringe types and size recognition.",
+     "Verify alarms and motor operation using an approved pump analyser.",
+     "Inspect battery backup and charging.",
+     "Check power cable and connectors.",
+     "Do not use a pump with damaged mechanics or unresolved alarms."
+    ],
+    "specs": [
+     [
+      "Syringe size",
+      "Example: 50 mL compatible syringe"
+     ],
+     [
+      "Flow rate",
+      "Model dependent"
+     ],
+     [
+      "Infusion mode",
+      "Rate / dose / time, model dependent"
+     ],
+     [
+      "Battery",
+      "Internal rechargeable, model dependent"
+     ],
+     [
+      "Accuracy",
+      "Use the model manual and analyser test result"
+     ]
+    ],
+    "trouble": [
+     [
+      "Occlusion alarm",
+      "Inspect the line for kinks or blockage; assess the patient line per clinical procedure."
+     ],
+     [
+      "Syringe not detected",
+      "Re-seat syringe and check size compatibility."
+     ],
+     [
+      "Plunger not moving",
+      "Check clamp engagement and device error message."
+     ],
+     [
+      "Low battery",
+      "Connect to approved mains supply."
+     ],
+     [
+      "Unexpected rate alarm",
+      "Verify programmed settings and syringe recognition with clinical staff."
+     ]
+    ],
+    "readings": [
+     [
+      "Syringe size",
+      "50 mL"
+     ],
+     [
+      "Programmed rate",
+      "5.0 mL/hr"
+     ],
+     [
+      "Volume infused",
+      "12.5 mL"
+     ],
+     [
+      "Battery",
+      "88%"
+     ],
+     [
+      "Line status",
+      "No occlusion alarm"
+     ],
+     [
+      "Device status",
+      "Ready"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Programmed rate (mL/hr)",
+      "Volume infused (mL)",
+      "Battery (%)"
+     ],
+     "vals": [
+      5.0,
+      12.5,
+      88.0
+     ],
+     "ticks": [
+      "87.3",
+      "58.2",
+      "29.1",
+      "0"
+     ]
+    },
+    "photos": [
+     "ph_syringe"
+    ],
+    "obs": "I observed the syringe loading arrangement and motorized plunger mechanism. The display showed the programmed infusion rate and volume information. I learned that correct syringe seating and occlusion alarms are important for safe operation. The sample rate is not a medication instruction.",
+    "imaging": false
+   },
+   {
+    "id": "eq5",
+    "name": "Electrosurgical Unit (ESU / Diathermy)",
+    "cat": "Surgical",
+    "dept": "Operation Theatre",
+    "purpose": "Uses high-frequency electrical energy for cutting tissue and coagulating blood during surgical procedures.",
+    "principle": "The ESU generates high-frequency alternating current. In monopolar mode, current passes from the active electrode through the patient to a return electrode. In bipolar mode, current passes between the two tips of a bipolar instrument. High frequency reduces neuromuscular stimulation, while tissue heating produces the intended surgical effect.",
+    "components": [
+     "High-frequency generator",
+     "Power control and mode selector",
+     "Active electrode / handpiece",
+     "Return electrode and cable (monopolar)",
+     "Bipolar forceps and cable",
+     "Foot switch",
+     "Patient return electrode monitoring system",
+     "Display and alarm circuit"
+    ],
+    "maint": [
+     "Inspect the generator housing, cables and connectors.",
+     "Check handpiece insulation and electrode condition.",
+     "Inspect the return-electrode cable and contact-quality monitoring.",
+     "Verify foot switch operation.",
+     "Carry out scheduled output and electrical safety tests using an ESU analyser.",
+     "Keep flammable materials and alcohol-based prep solutions managed according to OT safety policy.",
+     "Use only accessories approved for the ESU model."
+    ],
+    "specs": [
+     [
+      "Modes",
+      "Cut / Coag / Blend, model dependent"
+     ],
+     [
+      "Output power",
+      "Model dependent; verify nameplate/manual"
+     ],
+     [
+      "Frequency",
+      "High-frequency output; model dependent"
+     ],
+     [
+      "Accessories",
+      "Monopolar / bipolar"
+     ]
+    ],
+    "trouble": [
+     [
+      "No output",
+      "Check selected mode, handpiece and foot-switch connection."
+     ],
+     [
+      "Return electrode alarm",
+      "Check cable, pad contact and monitoring circuit."
+     ],
+     [
+      "Poor cutting/coagulation",
+      "Check electrode condition and cable; authorized staff verify settings."
+     ],
+     [
+      "Foot switch not responding",
+      "Inspect connector and switch condition."
+     ],
+     [
+      "Unexpected alarm",
+      "Record code and remove from use if safety is uncertain."
+     ]
+    ],
+    "readings": [
+     [
+      "Mode display",
+      "Cut (simulated)"
+     ],
+     [
+      "Power display",
+      "40 W (illustrative only)"
+     ],
+     [
+      "Return electrode",
+      "Connected"
+     ],
+     [
+      "Foot switch",
+      "Responding"
+     ],
+     [
+      "Alarm status",
+      "Normal"
+     ],
+     [
+      "Self-check",
+      "Passed"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Displayed power (W)",
+      "Return electrode status (%)",
+      "Self-check (%)"
+     ],
+     "vals": [
+      40.0,
+      100.0,
+      100.0
+     ],
+     "ticks": [
+      "99.3",
+      "66.2",
+      "33.1",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": false
+   },
+   {
+    "id": "eq6",
+    "name": "Suction Machine",
+    "cat": "Critical care",
+    "dept": "General Ward / ICU / Operation Theatre",
+    "purpose": "Removes fluids, secretions or other material from the patient's airway or a surgical field using controlled negative pressure.",
+    "principle": "An electric motor drives a vacuum pump, creating negative pressure in a closed collection system. The vacuum draws fluid through a suction catheter or tubing into a collection jar. A regulator controls the vacuum level, while a filter and overflow protection help protect the pump.",
+    "components": [
+     "Vacuum pump and motor",
+     "Vacuum regulator",
+     "Vacuum gauge",
+     "Collection jar / canister",
+     "Patient suction tubing",
+     "Bacterial filter",
+     "Overflow protection",
+     "Power switch and power cable"
+    ],
+    "maint": [
+     "Inspect the jar for cracks and ensure the lid seals correctly.",
+     "Check tubing for blockage, kinks or leakage.",
+     "Inspect the vacuum gauge and regulator knob.",
+     "Replace filters as recommended and after contamination.",
+     "Clean and disinfect reusable parts according to infection-control policy.",
+     "Check power cable and pump noise.",
+     "Never operate without the prescribed collection jar and overflow protection."
+    ],
+    "specs": [
+     [
+      "Vacuum range",
+      "Model dependent"
+     ],
+     [
+      "Maximum vacuum",
+      "Check equipment label/manual"
+     ],
+     [
+      "Collection capacity",
+      "Example: 2 L jar"
+     ],
+     [
+      "Power supply",
+      "Example: 230 V AC, 50 Hz"
+     ]
+    ],
+    "trouble": [
+     [
+      "Low vacuum",
+      "Check jar lid seal, tubing, filter and regulator."
+     ],
+     [
+      "No suction",
+      "Check power, pump and tubing connection."
+     ],
+     [
+      "Gauge not moving",
+      "Check gauge and vacuum path; arrange service."
+     ],
+     [
+      "Fluid entering pump",
+      "Check overflow protection and filter; remove from use."
+     ],
+     [
+      "Excessive noise",
+      "Inspect pump mounting and arrange service."
+     ]
+    ],
+    "readings": [
+     [
+      "Supply voltage",
+      "230 V AC"
+     ],
+     [
+      "Vacuum indication",
+      "-300 mmHg (simulated test reading)"
+     ],
+     [
+      "Collection jar",
+      "2L"
+     ],
+     [
+      "Tubing condition",
+      "Intact"
+     ],
+     [
+      "Filter condition",
+      "Clean"
+     ],
+     [
+      "Leak check",
+      "No visible leak"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Vacuum magnitude (mmHg)",
+      "Jar capacity (L)",
+      "Supply voltage (V)"
+     ],
+     "vals": [
+      300.0,
+      2.0,
+      230.0
+     ],
+     "ticks": [
+      "690",
+      "517.5",
+      "345",
+      "172.5",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": false
+   },
+   {
+    "id": "eq7",
+    "name": "Hemodialysis Machine",
+    "cat": "Dialysis",
+    "dept": "Dialysis Unit",
+    "purpose": "Removes waste products and excess fluid from the blood of patients whose kidneys cannot perform these functions adequately.",
+    "principle": "Hemodialysis uses diffusion and ultrafiltration across a semipermeable dialyzer membrane. Blood flows through one side of the dialyzer while dialysate flows in the opposite direction. Waste solutes diffuse into the dialysate, and controlled pressure differences remove excess fluid. The machine monitors blood flow, dialysate conditions and safety alarms.",
+    "components": [
+     "Blood pump",
+     "Arterial and venous pressure monitors",
+     "Dialyzer / blood tubing set",
+     "Dialysate preparation and delivery system",
+     "Heater and temperature sensor",
+     "Conductivity sensor",
+     "Air detector and venous clamp",
+     "Ultrafiltration control",
+     "Blood leak detector",
+     "Display and alarm system"
+    ],
+    "maint": [
+     "Inspect the machine exterior and connections.",
+     "Perform the manufacturer-prescribed disinfection and rinse cycles.",
+     "Check temperature and conductivity monitoring.",
+     "Verify pressure sensors and alarm functions.",
+     "Inspect blood pump segment and tubing pathway.",
+     "Check air detector, venous clamp and blood-leak detector using approved test methods.",
+     "Use qualified service personnel for calibration and preventive maintenance."
+    ],
+    "specs": [
+     [
+      "Blood flow rate",
+      "Example display: 300 mL/min"
+     ],
+     [
+      "Dialysate flow",
+      "Example display: 500 mL/min"
+     ],
+     [
+      "Dialysate temperature",
+      "Example: 36.5 °C"
+     ],
+     [
+      "Conductivity",
+      "Example: 14.0 mS/cm"
+     ],
+     [
+      "UF target",
+      "Example: 1.5 L"
+     ],
+     [
+      "All values",
+      "Prescription- and model-dependent"
+     ]
+    ],
+    "trouble": [
+     [
+      "Arterial pressure alarm",
+      "Check line position, access and tubing; clinical staff assess patient/access."
+     ],
+     [
+      "Venous pressure alarm",
+      "Check venous line for kinks or obstruction."
+     ],
+     [
+      "Air detector alarm",
+      "Follow machine instructions; never bypass safety detection."
+     ],
+     [
+      "Conductivity alarm",
+      "Check dialysate preparation and machine status; stop per protocol."
+     ],
+     [
+      "Blood leak alarm",
+      "Follow the machine's safety procedure and notify trained staff."
+     ],
+     [
+      "Temperature alarm",
+      "Check heater/sensor status and call service if persistent."
+     ]
+    ],
+    "readings": [
+     [
+      "Blood flow",
+      "300 mL/min"
+     ],
+     [
+      "Dialysate flow",
+      "500 mL/min"
+     ],
+     [
+      "Dialysate temperature",
+      "36.5 °C"
+     ],
+     [
+      "Conductivity",
+      "14.0 mS/cm"
+     ],
+     [
+      "UF target",
+      "1.5 L"
+     ],
+     [
+      "Arterial pressure",
+      "-120 mmHg"
+     ],
+     [
+      "Venous pressure",
+      "150 mmHg"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Blood flow (mL/min)",
+      "Dialysate flow (mL/min)",
+      "Temperature (°C)",
+      "Conductivity (mS/cm)"
+     ],
+     "vals": [
+      300.0,
+      500.0,
+      36.5,
+      14.0
+     ],
+     "ticks": [
+      "690",
+      "460",
+      "230",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": false
+   },
+   {
+    "id": "eq8",
+    "name": "Pulse Oximeter",
+    "cat": "Critical care",
+    "dept": "General Ward / ICU / Emergency",
+    "purpose": "Estimates peripheral oxygen saturation (SpO₂) and pulse rate non-invasively using a sensor, commonly placed on a finger.",
+    "principle": "A pulse oximeter uses red and infrared light. Oxyhemoglobin and deoxyhemoglobin absorb these wavelengths differently. A photodetector measures the changing light signal caused by pulsatile blood flow, and the device estimates SpO₂ and pulse rate using signal-processing algorithms.",
+    "components": [
+     "Red LED",
+     "Infrared LED",
+     "Photodetector",
+     "Finger probe / sensor",
+     "Signal conditioning circuit",
+     "Microprocessor",
+     "Display",
+     "Battery / power supply"
+    ],
+    "maint": [
+     "Clean the probe according to the manufacturer's instructions.",
+     "Inspect the sensor cable and connector for damage.",
+     "Check LED and display operation.",
+     "Check battery condition.",
+     "Ensure the sensor fits correctly and is appropriate for the patient.",
+     "Be aware that motion, poor perfusion, nail products and other factors can affect readings.",
+     "Compare with clinical assessment; do not rely on the device alone."
+    ],
+    "specs": [
+     [
+      "SpO₂ display range",
+      "Model dependent; commonly 0–100%"
+     ],
+     [
+      "Pulse display",
+      "Model dependent"
+     ],
+     [
+      "Sensor",
+      "Finger clip / reusable or disposable"
+     ],
+     [
+      "Power",
+      "Battery / rechargeable / mains, model dependent"
+     ]
+    ],
+    "trouble": [
+     [
+      "No SpO₂ reading",
+      "Check probe connection, placement and perfusion."
+     ],
+     [
+      "Unstable reading",
+      "Reduce motion and check sensor fit."
+     ],
+     [
+      "Low signal indicator",
+      "Check finger temperature, perfusion and probe position."
+     ],
+     [
+      "Display blank",
+      "Check battery and power."
+     ],
+     [
+      "Probe error",
+      "Inspect cable and sensor; replace with approved accessory if damaged."
+     ]
+    ],
+    "readings": [
+     [
+      "SpO₂",
+      "98%"
+     ],
+     [
+      "Pulse rate",
+      "76 bpm"
+     ],
+     [
+      "Perfusion index",
+      "2.5%"
+     ],
+     [
+      "Signal indicator",
+      "Good"
+     ],
+     [
+      "Battery",
+      "90%"
+     ],
+     [
+      "Probe status",
+      "Connected"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "SpO₂ (%)",
+      "Pulse rate (bpm)",
+      "Battery (%)",
+      "Perfusion index (%)"
+     ],
+     "vals": [
+      98.0,
+      76.0,
+      90.0,
+      2.5
+     ],
+     "ticks": [
+      "138",
+      "103.5",
+      "69",
+      "34.5",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": false
+   },
+   {
+    "id": "eq9",
+    "name": "Mammography Machine",
+    "cat": "Imaging",
+    "dept": "Radiology / Breast Imaging",
+    "purpose": "Produces specialized breast X-ray images to help identify abnormalities such as masses and microcalcifications.",
+    "principle": "A mammography system uses low-energy X-rays. The breast is positioned and compressed between a support platform and compression paddle. X-rays pass through the tissue and are captured by a digital detector. Compression reduces tissue overlap and motion, helping produce a clearer image.",
+    "components": [
+     "X-ray tube assembly",
+     "Compression paddle and motor",
+     "Breast support platform",
+     "Digital detector",
+     "Collimator",
+     "Exposure control system",
+     "Image acquisition workstation",
+     "Display monitor and positioning controls"
+    ],
+    "maint": [
+     "Inspect compression paddle and support platform for damage.",
+     "Check detector surface and image acquisition function.",
+     "Inspect tube housing, cables and warning indicators.",
+     "Verify compression mechanism and emergency release according to procedure.",
+     "Perform scheduled image-quality and dose-quality-control tests.",
+     "Follow radiation protection and controlled-area procedures."
+    ],
+    "specs": [
+     [
+      "Tube voltage",
+      "Example exposure: 28 kVp"
+     ],
+     [
+      "Tube current",
+      "Illustrative: 100 mA"
+     ],
+     [
+      "Exposure time",
+      "Illustrative: 0.8 s"
+     ],
+     [
+      "Compression force",
+      "Illustrative: 100 N"
+     ],
+     [
+      "Detector",
+      "Digital flat panel, model dependent"
+     ]
+    ],
+    "trouble": [
+     [
+      "Poor image quality",
+      "Check positioning, motion, detector and image processing."
+     ],
+     [
+      "Compression not operating",
+      "Inspect paddle mechanism and interlocks; report."
+     ],
+     [
+      "Exposure not initiated",
+      "Check system readiness and safety interlocks."
+     ],
+     [
+      "Image not transferred",
+      "Check detector/workstation connection."
+     ],
+     [
+      "Error code",
+      "Record the code and contact authorized service personnel."
+     ]
+    ],
+    "readings": [
+     [
+      "Tube voltage",
+      "28 kVp"
+     ],
+     [
+      "Tube current",
+      "100 mA"
+     ],
+     [
+      "Exposure time",
+      "0.8 s"
+     ],
+     [
+      "Compression force",
+      "100 N"
+     ],
+     [
+      "Detector status",
+      "Ready"
+     ],
+     [
+      "Image transfer",
+      "Completed"
+     ],
+     [
+      "System status",
+      "Normal"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Tube voltage (kVp)",
+      "Tube current (mA)",
+      "Exposure time (0.1 s)",
+      "Compression force (N)"
+     ],
+     "vals": [
+      28.0,
+      100.0,
+      8.0,
+      100.0
+     ],
+     "ticks": [
+      "172.5",
+      "115",
+      "57.5",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": true
+   },
+   {
+    "id": "eq10",
+    "name": "Nebulizer",
+    "cat": "Respiratory",
+    "dept": "Respiratory Care / General Ward",
+    "purpose": "Converts liquid medication into an aerosol mist that can be inhaled through a mask or mouthpiece.",
+    "principle": "In a compressor nebulizer, an electric compressor generates airflow through a medicine chamber. The airflow helps break the liquid into small droplets that form an aerosol. Other types, such as ultrasonic or mesh nebulizers, use different mechanisms.",
+    "components": [
+     "Compressor or aerosol-generating unit",
+     "Medicine cup / nebulizer chamber",
+     "Air tubing",
+     "Air filter",
+     "Face mask or mouthpiece",
+     "Power switch and cable",
+     "Humidification/accessory parts, model dependent"
+    ],
+    "maint": [
+     "Clean and dry the medicine chamber and patient accessories according to instructions.",
+     "Inspect tubing for cracks, blockage and loose connections.",
+     "Replace filters as recommended.",
+     "Inspect the power cable and housing.",
+     "Check aerosol generation and unusual noise.",
+     "Use patient-specific accessories or approved reprocessing."
+    ],
+    "specs": [
+     [
+      "Supply",
+      "Illustrative: 230 V AC, 50 Hz"
+     ],
+     [
+      "Airflow",
+      "Illustrative: 6 L/min"
+     ],
+     [
+      "Operating pressure",
+      "Model dependent"
+     ],
+     [
+      "Nebulization rate",
+      "Illustrative: 0.3 mL/min"
+     ],
+     [
+      "Particle size",
+      "Model dependent; example MMAD 3.5 µm"
+     ]
+    ],
+    "trouble": [
+     [
+      "No mist",
+      "Check power, chamber assembly and air tubing."
+     ],
+     [
+      "Low aerosol output",
+      "Inspect filter, tubing and chamber for blockage."
+     ],
+     [
+      "Excessive noise",
+      "Check compressor mounting and arrange service."
+     ],
+     [
+      "Medicine leakage",
+      "Check chamber assembly and fill level."
+     ],
+     [
+      "No power",
+      "Check socket, cable and switch."
+     ]
+    ],
+    "readings": [
+     [
+      "Supply voltage",
+      "230 V AC"
+     ],
+     [
+      "Frequency",
+      "50 Hz"
+     ],
+     [
+      "Airflow",
+      "6 L/min"
+     ],
+     [
+      "Pressure",
+      "1.5 bar (illustrative)"
+     ],
+     [
+      "Nebulization rate",
+      "0.3 mL/min"
+     ],
+     [
+      "Aerosol output",
+      "Visible mist"
+     ],
+     [
+      "Noise",
+      "Normal"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Airflow (L/min)",
+      "Pressure (bar)",
+      "Nebulization rate (mL/min)",
+      "Particle size (µm)"
+     ],
+     "vals": [
+      6.0,
+      1.5,
+      0.3,
+      3.5
+     ],
+     "ticks": [
+      "8.7",
+      "5.8",
+      "2.9",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": false
+   },
+   {
+    "id": "eq11",
+    "name": "Digital X-ray Machine",
+    "cat": "Imaging",
+    "dept": "Radiology",
+    "purpose": "Produces projection images of internal structures, commonly bones and the chest, using X-ray radiation and a digital detector.",
+    "principle": "Electrons emitted from the cathode are accelerated towards the anode target inside the X-ray tube. Their interaction produces X-rays. The beam passes through the body and is attenuated differently by tissues. A digital detector captures the transmitted radiation and the workstation processes it into an image.",
+    "components": [
+     "X-ray tube: cathode and anode",
+     "High-voltage generator",
+     "Collimator and light field",
+     "Exposure control panel",
+     "Flat-panel detector / DR panel",
+     "Patient table and vertical stand",
+     "Grid (where used)",
+     "Image acquisition workstation"
+    ],
+    "maint": [
+     "Inspect tube housing, cables and detector surface.",
+     "Check collimator light and field alignment.",
+     "Inspect table, wall stand and locks.",
+     "Verify exposure switch and interlocks.",
+     "Perform scheduled image-quality and radiation-output tests.",
+     "Follow radiation protection procedures and keep the controlled area secure."
+    ],
+    "specs": [
+     [
+      "Tube voltage",
+      "Illustrative: 80 kVp"
+     ],
+     [
+      "Tube current",
+      "Illustrative: 200 mA"
+     ],
+     [
+      "Exposure time",
+      "Illustrative: 10 ms"
+     ],
+     [
+      "mAs",
+      "2 mAs (calculated example)"
+     ],
+     [
+      "Detector",
+      "Digital flat panel, model dependent"
+     ]
+    ],
+    "trouble": [
+     [
+      "No exposure",
+      "Check readiness, interlocks and displayed error."
+     ],
+     [
+      "Blurred image",
+      "Review positioning and motion."
+     ],
+     [
+      "Poor image contrast",
+      "Check technique selection and image processing."
+     ],
+     [
+      "Detector unavailable",
+      "Check panel battery/connection and workstation status."
+     ],
+     [
+      "Collimator lamp failure",
+      "Report for service; do not assume beam alignment."
+     ]
+    ],
+    "readings": [
+     [
+      "Tube voltage",
+      "80 kVp"
+     ],
+     [
+      "Tube current",
+      "200 mA"
+     ],
+     [
+      "Exposure time",
+      "10 ms"
+     ],
+     [
+      "mAs",
+      "2 mAs"
+     ],
+     [
+      "Collimator lamp",
+      "Working"
+     ],
+     [
+      "Detector",
+      "Ready"
+     ],
+     [
+      "Image transfer",
+      "Completed"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Tube voltage (kVp)",
+      "Tube current (mA)",
+      "Exposure time (ms)",
+      "mAs"
+     ],
+     "vals": [
+      80.0,
+      200.0,
+      10.0,
+      2.0
+     ],
+     "ticks": [
+      "344.8",
+      "258.6",
+      "172.4",
+      "86.2",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": true
+   },
+   {
+    "id": "eq12",
+    "name": "CT Scanner",
+    "cat": "Imaging",
+    "dept": "Radiology",
+    "purpose": "Creates cross-sectional images using rotating X-ray measurements and computer reconstruction.",
+    "principle": "An X-ray tube and detector array rotate around the patient inside the gantry. The detector records transmitted X-ray data from many angles. A data-acquisition system transfers the signals to a computer, which reconstructs cross-sectional images and can generate 3D views.",
+    "components": [
+     "Gantry and rotating frame",
+     "X-ray tube and high-voltage generator",
+     "Detector array",
+     "Slip-ring system",
+     "Collimator",
+     "Data acquisition system",
+     "Patient couch/table",
+     "Cooling system",
+     "Operator console and reconstruction workstation"
+    ],
+    "maint": [
+     "Inspect gantry covers, table movement and patient communication system.",
+     "Check emergency stop and interlocks.",
+     "Inspect cooling and ventilation status.",
+     "Perform scheduled phantom/image-quality tests.",
+     "Check detector and tube status through service diagnostics.",
+     "Monitor dose indicators and document QC results.",
+     "Only authorized service personnel should perform internal adjustments."
+    ],
+    "specs": [
+     [
+      "Detector configuration",
+      "Example: 64-slice system"
+     ],
+     [
+      "Tube voltage",
+      "Illustrative: 120 kVp"
+     ],
+     [
+      "Tube current",
+      "Illustrative: 200 mA"
+     ],
+     [
+      "Rotation time",
+      "Illustrative: 0.5 s"
+     ],
+     [
+      "Slice thickness",
+      "Illustrative: 1 mm"
+     ],
+     [
+      "Dose indicators",
+      "CTDIvol and DLP; protocol dependent"
+     ]
+    ],
+    "trouble": [
+     [
+      "Image artefact",
+      "Check positioning, motion and QC status."
+     ],
+     [
+      "Gantry error",
+      "Record error code and contact service."
+     ],
+     [
+      "Table movement fault",
+      "Check obstruction and table interlocks."
+     ],
+     [
+      "Reconstruction failure",
+      "Check acquisition and workstation status."
+     ],
+     [
+      "Cooling warning",
+      "Follow system instructions and notify service."
+     ]
+    ],
+    "readings": [
+     [
+      "Tube voltage",
+      "120 kVp"
+     ],
+     [
+      "Tube current",
+      "200 mA"
+     ],
+     [
+      "Rotation time",
+      "0.5 s"
+     ],
+     [
+      "Slice thickness",
+      "1 mm"
+     ],
+     [
+      "CTDIvol",
+      "10 mGy (fictional example)"
+     ],
+     [
+      "DLP",
+      "300 mGy·cm (fictional example)"
+     ],
+     [
+      "System status",
+      "Ready"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Tube voltage (kVp)",
+      "Tube current (mA)",
+      "Rotation time (s)",
+      "Slice thickness (mm)"
+     ],
+     "vals": [
+      120.0,
+      200.0,
+      0.5,
+      1.0
+     ],
+     "ticks": [
+      "344.8",
+      "258.6",
+      "172.4",
+      "86.2",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": true
+   },
+   {
+    "id": "eq13",
+    "name": "MRI Scanner",
+    "cat": "Imaging",
+    "dept": "Radiology",
+    "purpose": "Produces detailed images of internal structures using a strong magnetic field, gradient fields and radiofrequency signals, without ionizing radiation.",
+    "principle": "The main magnetic field influences hydrogen nuclei in body tissues. Radiofrequency pulses disturb their alignment, and the signals emitted as the nuclei return towards equilibrium are detected by receiver coils. Gradient coils encode spatial information, and a computer reconstructs the signals into images.",
+    "components": [
+     "Main magnet",
+     "Gradient coil assembly",
+     "RF transmitter and receiver",
+     "RF coils",
+     "Patient table",
+     "Shim system",
+     "Magnet cooling / cryogenic system (superconducting models)",
+     "Operator console and reconstruction workstation",
+     "Quench pipe and emergency systems"
+    ],
+    "maint": [
+     "Inspect patient table, bore, coil housings and connectors.",
+     "Check cooling-system status and system alarms.",
+     "Inspect intercom and patient call system.",
+     "Verify room access controls and MRI safety signage.",
+     "Screen people and equipment for magnetic compatibility before entry.",
+     "Use MRI-safe or MRI-conditional accessories as specified.",
+     "Follow manufacturer procedures for quench and emergency situations."
+    ],
+    "specs": [
+     [
+      "Magnetic field strength",
+      "Example: 1.5 T"
+     ],
+     [
+      "Magnet type",
+      "Superconducting (example)"
+     ],
+     [
+      "Sequence",
+      "T2-weighted (example)"
+     ],
+     [
+      "TR",
+      "4000 ms (illustrative)"
+     ],
+     [
+      "TE",
+      "100 ms (illustrative)"
+     ],
+     [
+      "Slice thickness",
+      "5 mm (illustrative)"
+     ]
+    ],
+    "trouble": [
+     [
+      "Poor image quality",
+      "Check coil position, patient motion and protocol."
+     ],
+     [
+      "No signal",
+      "Inspect coil connection and system status."
+     ],
+     [
+      "Excessive noise / artefact",
+      "Check coil, patient positioning and environment."
+     ],
+     [
+      "Table movement fault",
+      "Check table path and interlocks."
+     ],
+     [
+      "Cooling alarm",
+      "Notify authorized MRI service personnel; follow site safety procedure."
+     ]
+    ],
+    "readings": [
+     [
+      "Field strength",
+      "1.5 T"
+     ],
+     [
+      "Sequence",
+      "T2-weighted"
+     ],
+     [
+      "TR",
+      "4000 ms"
+     ],
+     [
+      "TE",
+      "100 ms"
+     ],
+     [
+      "Slice thickness",
+      "5 mm"
+     ],
+     [
+      "Coil",
+      "Head coil"
+     ],
+     [
+      "System status",
+      "Ready"
+     ],
+     [
+      "Acquisition",
+      "Completed"
+     ]
+    ],
+    "chart": {
+     "labels": [
+      "Field strength (T)",
+      "TR (1000 ms)",
+      "TE (ms)",
+      "Slice thickness (mm)"
+     ],
+     "vals": [
+      1.5,
+      4.0,
+      100.0,
+      5.0
+     ],
+     "ticks": [
+      "172.4",
+      "129.3",
+      "86.2",
+      "43.1",
+      "0"
+     ]
+    },
+    "photos": [],
+    "obs": "",
+    "imaging": true
+   }
+  ],
+  "other": [
+   {
+    "name": "CPAP machine",
+    "cat": "Respiratory",
+    "principle": "A blower delivers steady positive air pressure through a mask to keep the airway open.",
+    "components": "Blower, humidifier, tubing, mask, pressure sensor."
+   },
+   {
+    "name": "Infusion pump",
+    "cat": "Critical care",
+    "principle": "Delivers fluids or drugs at a controlled rate, usually with a peristaltic mechanism.",
+    "components": "Pump mechanism, drive motor, occlusion and air-in-line sensors, controller, battery."
+   },
+   {
+    "name": "Patient monitor",
+    "cat": "Patient monitoring",
+    "principle": "Shows vital signs such as ECG, SpO2 and blood pressure and raises alarms on limits.",
+    "components": "Sensors and leads, signal conditioning, processor, display, alarm unit.",
+    "photo": "ph_monitor"
+   },
+   {
+    "name": "Gas outlet",
+    "cat": "Medical gas",
+    "principle": "Wall terminal where equipment connects to a gas pipeline through a gas-specific quick connector.",
+    "components": "Body, check valve, gas-specific socket, copper end pipe."
+   },
+   {
+    "name": "Flowmeter",
+    "cat": "Medical gas",
+    "principle": "Sets and shows gas flow, typically a variable-area tube with a needle valve.",
+    "components": "Flow tube, float, needle valve, outlet connector."
+   },
+   {
+    "name": "Regulator",
+    "cat": "Medical gas",
+    "principle": "Reduces high supply pressure to a stable working pressure.",
+    "components": "Pressure gauge, diaphragm, spring, relief valve."
+   },
+   {
+    "name": "Manifold",
+    "cat": "Medical gas",
+    "principle": "Connects banks of cylinders to the pipeline and switches banks when one runs low.",
+    "components": "Cylinder banks, headers, changeover unit, pressure gauges."
+   }
+  ]
+ },
+ "PF2": {
+  "posters": [
+   {
+    "k": "po_dual63",
+    "file": "005f095e",
+    "title": "Engineering a Dual-Head Digital Stethoscope",
+    "day": "Day 63",
+    "text": "Final-year project: hardware integration, acoustic signal acquisition and enclosure development.",
+    "cat": "fyp",
+    "src": "img/posters/po-dual63.jpg"
+   },
+   {
+    "k": "po_barfeed",
+    "file": "61af7a6f",
+    "title": "CNC Bar Feeding Machine",
+    "day": "Day 74",
+    "text": "Automated material feed for precision manufacturing.",
+    "cat": "cnc",
+    "src": "img/posters/po-barfeed.jpg"
+   },
+   {
+    "k": "po_feedvert",
+    "file": "41c85945",
+    "title": "CNC Feeding Machine",
+    "day": "Day 74",
+    "text": "Vertical loading of raw material into the CNC machine.",
+    "cat": "cnc",
+    "src": "img/posters/po-feedvert.jpg"
+   },
+   {
+    "k": "po_mgps_ill",
+    "file": "dda400d4",
+    "title": "Medical Gas Pipeline Systems",
+    "day": "",
+    "text": "Central supply, manifold, zone valve box, area alarm and outlets.",
+    "cat": "mgps",
+    "src": "img/posters/po-mgps-ill.jpg"
+   },
+   {
+    "k": "po_60days",
+    "file": "8d5cf45c",
+    "title": "60 days completed at UMed Technologies",
+    "day": "Day 61",
+    "text": "Milestone post: 60 days completed.",
+    "cat": "log",
+    "src": "img/posters/po-60days.jpg"
+   },
+   {
+    "k": "po_d62",
+    "file": "4544c0bf",
+    "title": "Precision Manufacturing in Healthcare Engineering",
+    "day": "Day 62",
+    "text": "CNC production of copper end pipes for medical gas pipeline systems.",
+    "cat": "cnc",
+    "src": "img/posters/po-d62.jpg"
+   },
+   {
+    "k": "po_solid2d",
+    "file": "f2e17b91",
+    "title": "SolidWorks: 2D Sketching and Dimensioning",
+    "day": "",
+    "text": "Foundation for 3D design.",
+    "cat": "cad",
+    "src": "img/posters/po-solid2d.jpg"
+   },
+   {
+    "k": "po_d64",
+    "file": "268812e6",
+    "title": "CNC Machine Operations",
+    "day": "Day 64",
+    "text": "Tool functions, tool dimensions, machining cycle and spindle control.",
+    "cat": "cnc",
+    "src": "img/posters/po-d64.jpg"
+   },
+   {
+    "k": "po_encl",
+    "file": "0f9cd121",
+    "title": "From Biomedical Electronics to Enclosure Design",
+    "day": "",
+    "text": "SolidWorks 3D modelling for the dual-head stethoscope. Conceptual design.",
+    "cat": "cad",
+    "src": "img/posters/po-encl.jpg"
+   },
+   {
+    "k": "po_mgps_p",
+    "file": "d2bb092a",
+    "title": "Medical Gas Pipeline Systems: Gases and Operating Pressures",
+    "day": "",
+    "text": "Gases, typical pressures (representative values) and the distribution flow.",
+    "cat": "mgps",
+    "src": "img/posters/po-mgps-p.jpg"
+   },
+   {
+    "k": "po_d63",
+    "file": "65fb8436",
+    "title": "From Biomedical Engineering to Product Design",
+    "day": "Day 63",
+    "text": "Final-year project: ESP32, MAX30100, respiratory sensor and enclosure design.",
+    "cat": "fyp",
+    "src": "img/posters/po-d63.jpg"
+   },
+   {
+    "k": "po_toolset",
+    "file": "993af9ab",
+    "title": "CNC Machine Tool Setting",
+    "day": "",
+    "text": "Tool selection, offsets, measurement and verification.",
+    "cat": "cnc",
+    "src": "img/posters/po-toolset.jpg"
+   }
+  ],
+  "logos": {
+   "kpr": "img/logos/kpr.png",
+   "umed": "img/logos/umed.png"
+  },
+  "slides": [
+   "img/slides/slide-01.jpg",
+   "img/slides/slide-02.jpg",
+   "img/slides/slide-03.jpg",
+   "img/slides/slide-04.jpg",
+   "img/slides/slide-05.jpg",
+   "img/slides/slide-06.jpg",
+   "img/slides/slide-07.jpg",
+   "img/slides/slide-08.jpg",
+   "img/slides/slide-09.jpg",
+   "img/slides/slide-10.jpg",
+   "img/slides/slide-11.jpg",
+   "img/slides/slide-12.jpg"
+  ],
+  "report": "docs/report.pdf",
+  "reportCover": "img/docs/report-cover.jpg",
+  "review": "docs/review.pdf",
+  "icons": {
+   "python": "M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z",
+   "kicad": "M7.4668 7.3039c-.472.0238-.8477.4142-.8477.8906 0 .4918.3994.8906.8926.8906.4933 0 .8926-.3988.8926-.8906 0-.4918-.3993-.8906-.8926-.8906-.0154 0-.0297-.0008-.0449 0zM.25 8.0109c-.1394 0-.25.1214-.25.254v8.1777c0 .1325.1106.2539.25.2539h8.5215c.1394 0 .248-.1214.248-.254V8.2649c0-.1327-.1083-.2539-.248-.2539h-.2598c.011.0595.0176.121.0176.1836 0 .0605-.0054.1201-.0156.1777h.1445v7.963H.3613v-7.963h6.1485a1.0179 1.0179 0 0 1-.0157-.1777c0-.0628.0066-.1238.0176-.1836zm.2617.5117v7.664h7.9961v-7.664h-.0332a1.025 1.025 0 0 1-.4883.5703.8482.8482 0 0 1-.4746.1426.8483.8483 0 0 1-.4746-.1426 1.025 1.025 0 0 1-.4883-.5703zm21.5606.252c.0966.1084.1562.2266.1797.3555.0116.0615.0175.1992.0175.4101v1.664c-.2753-.2606-.6554-.3906-1.1386-.3906-.3662 0-.6896.1007-.9707.3028-.5946.4276-.8926 1.2249-.8926 2.3906 0 .3515.0469.67.1406.957.1347.41.3487.7335.6387.9707.3075.252.669.379 1.0879.379.495 0 .9034-.1574 1.2226-.4708v.373H24c-.1347-.1492-.2012-.4072-.2012-.7733v-6.168Zm-9.6328.2988c-.785 0-1.463.2873-2.0372.8613-.6209.621-.9316 1.4593-.9316 2.5137 0 .9402.253 1.7238.7598 2.3535.5447.6795 1.2746 1.0196 2.1914 1.0196.577 0 1.0987-.131 1.5644-.3946.2636-.1494.414-.22.4492-.211l-.7304-1.1952c-.3456.3807-.7404.5703-1.1856.5703-.249 0-.4834-.0782-.703-.2363-.4717-.3398-.7071-.9749-.7071-1.9063 0-.328.0322-.628.0996-.9004.205-.8318.6447-1.248 1.3183-1.248.4306 0 .7755.1641 1.0332.4922l.7872-1.1426c-.085-.009-.1964-.0508-.334-.127-.536-.2987-1.0617-.4492-1.5742-.4492zM.5605 9.175H2.625c-.164.164-.2461.4474-.246.8515v1.6133l1.2616-1.5957c.2578-.325.3867-.5674.3867-.7285 0-.0585-.0088-.1054-.0234-.1406h2.2012c-.167.0937-.375.2901-.627.5918-.0673.079-.1856.2247-.3554.4355L3.5703 12.259l1.9727 2.7148c.12.164.2725.3497.457.5547.0498.0527.1211.1144.2148.1875H3.957a.7156.7156 0 0 0 .0254-.1797c0-.1611-.1114-.3946-.334-.6992L2.379 13.1066v1.754c0 .407.082.6914.2461.8554H.5605c.1143-.1142.1866-.2442.2188-.3906.0175-.082.0273-.2355.0273-.461v-4.8379c0-.2255-.0098-.3789-.0273-.4609-.0322-.1464-.1045-.2764-.2188-.3906zm16.2032 1.6386c-.2373 0-.4561.0195-.6582.0605l-.5977.1504c-.2812.0703-.4717.1055-.5683.1055l.4355 1.0488c.41-.2167.8019-.3242 1.1738-.3242.4364 0 .6543.2511.6543.752-.2167-.0116-.3691-.0176-.457-.0176-.618 0-1.0987.083-1.4414.25-.5946.29-.8906.7384-.8906 1.3476 0 .2666.0469.506.1406.7168.1318.2959.3409.5244.6308.6856.2754.1522.5831.2276.92.2246.4745-.006.8623-.1632 1.164-.4707v.373h1.6387c-.0996-.1083-.1621-.2276-.1855-.3594-.0117-.0644-.0176-.2031-.0176-.414V12.794c0-.4305-.0587-.791-.1758-1.084-.2402-.5974-.8284-.8964-1.7656-.8964zm-10.211.0957h1.7266v4.0332c0 .211.0059.3497.0176.4141.0234.1318.086.251.1855.3594H6.5488c.0996-.1083.1602-.2276.1836-.3594.0117-.0644.0176-.2032.0176-.414V11.675c0-.2109-.0059-.3467-.0176-.4082-.0234-.1289-.083-.249-.1797-.3574zM21.623 11.929c.2373 0 .4532.082.6465.246v2.1934c-.2284.1845-.4668.2754-.7129.2754-.4715 0-.707-.4025-.707-1.211 0-1.0016.258-1.5038.7734-1.5038zm-4.793 1.6484c.123 0 .2403.009.3516.0293v.7617c-.1464.252-.38.377-.6992.377-.1728 0-.3154-.046-.4297-.1367-.126-.0996-.1894-.2315-.1894-.3985 0-.2226.1114-.3906.334-.502.1757-.0878.3867-.1308.6328-.1308z",
+   "arduino": "M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z",
+   "esp32": "M12.926 19.324a7.6 7.6 0 00-2.983-6.754 7.44 7.44 0 00-3.828-1.554.697.697 0 01-.606-.731.674.674 0 01.743-.617 8.97 8.97 0 018 9.805 7.828 7.828 0 01-.298 1.542l1.989.56a11.039 11.039 0 001.714-.651 12.159 12.159 0 00.217-2.343A12.57 12.57 0 007.212 6.171a5.53 5.53 0 00-2 0 4.354 4.354 0 00-2.16 1.337 4.274 4.274 0 001.909 6.856 9.896 9.896 0 001.074.195 4.011 4.011 0 013.337 3.954 3.965 3.965 0 01-.64 2.16l1.371.88a10.182 10.182 0 002.057.342 7.52 7.52 0 00.754-2.628m.16 4.73A13.073 13.073 0 01.001 10.983 12.982 12.982 0 013.83 1.737l.743.697a12.067 12.067 0 000 17.141 12.067 12.067 0 0017.141 0l.697.697a12.97 12.97 0 01-9.336 3.726M24 10.993A10.993 10.993 0 0012.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.912 18.912 0 0111.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 007.818 1.27a11.119 11.119 0 00-2.457 1.77v1.635A13.919 13.919 0 0119.268 18.57h1.634a11.713 11.713 0 001.771-2.446M7.92 17.884a1.691 1.691 0 11-1.69-1.691 1.691 1.691 0 011.69 1.691",
+   "c": "M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z",
+   "figma": "M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z",
+   "illustrator": "M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z",
+   "photoshop": "M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z",
+   "blender": "M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626",
+   "gmail": "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z",
+   "whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z",
+   "linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+  },
+  "photos": {
+   "cnc": "img/photos/cnc.jpg",
+   "bar": "img/photos/bar.jpg",
+   "prem": "img/photos/prem.jpg",
+   "kpr": "img/photos/kpr.jpg"
+  },
+  "design": [
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Vehicle styling design contest",
+    "type": "Event poster",
+    "src": "img/design/kaamaa-technologies/vehicle-styling-design-contest.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "We are open for technical consultation",
+    "type": "Announcement",
+    "src": "img/design/kaamaa-technologies/we-are-open-for-technical-consultation.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "The process: research, design, delivery",
+    "type": "Infographic",
+    "src": "img/design/kaamaa-technologies/the-process-research-design-delivery.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Reverse engineering: what, why and how",
+    "type": "Service",
+    "src": "img/design/kaamaa-technologies/reverse-engineering-what-why-and-how.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Technical consultation",
+    "type": "Service",
+    "src": "img/design/kaamaa-technologies/technical-consultation.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Product development journey",
+    "type": "Infographic",
+    "src": "img/design/kaamaa-technologies/product-development-journey.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Reverse engineering process",
+    "type": "Infographic",
+    "src": "img/design/kaamaa-technologies/reverse-engineering-process.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Battery management system",
+    "type": "Product",
+    "src": "img/design/kaamaa-technologies/battery-management-system.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Diwali greeting",
+    "type": "Festival",
+    "src": "img/design/kaamaa-technologies/diwali-greeting.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Quality leads",
+    "type": "Brand",
+    "src": "img/design/kaamaa-technologies/quality-leads.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Automobile R&D services",
+    "type": "Service",
+    "src": "img/design/kaamaa-technologies/automobile-r-d-services.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Switch to electric vehicle",
+    "type": "Product",
+    "src": "img/design/kaamaa-technologies/switch-to-electric-vehicle.jpg"
+   },
+   {
+    "brand": "Kaamaa Technologies",
+    "title": "Workflow timeline",
+    "type": "Infographic",
+    "src": "img/design/kaamaa-technologies/workflow-timeline.jpg"
+   },
+   {
+    "brand": "Kiddoiland",
+    "title": "Electric jeep offer",
+    "type": "Offer",
+    "src": "img/design/kiddoiland/electric-jeep-offer.jpg"
+   },
+   {
+    "brand": "Kiddoiland",
+    "title": "Christmas offer",
+    "type": "Festival",
+    "src": "img/design/kiddoiland/christmas-offer.jpg"
+   },
+   {
+    "brand": "Kiddoiland",
+    "title": "Diwali special offer",
+    "type": "Festival",
+    "src": "img/design/kiddoiland/diwali-special-offer.jpg"
+   },
+   {
+    "brand": "Kiddoiland",
+    "title": "Electric jeep, story format",
+    "type": "Offer",
+    "src": "img/design/kiddoiland/electric-jeep-story-format.jpg"
+   },
+   {
+    "brand": "Kiddoiland",
+    "title": "Electric jeep, limited offer",
+    "type": "Offer",
+    "src": "img/design/kiddoiland/electric-jeep-limited-offer.jpg"
+   },
+   {
+    "brand": "Kiddoiland",
+    "title": "Toy store exclusive sale",
+    "type": "Offer",
+    "src": "img/design/kiddoiland/toy-store-exclusive-sale.jpg"
+   },
+   {
+    "brand": "Aadithyaa Clothing",
+    "title": "New kids collection",
+    "type": "Offer",
+    "src": "img/design/aadithyaa-clothing/new-kids-collection.jpg"
+   },
+   {
+    "brand": "Aadithyaa Clothing",
+    "title": "Summer sale offer",
+    "type": "Offer",
+    "batch": 9,
+    "src": "img/design/aadithyaa-clothing/summer-sale-offer.jpg"
+   },
+   {
+    "brand": "Aadithyaa Clothing",
+    "title": "Ramadan greeting",
+    "type": "Festival",
+    "batch": 9,
+    "src": "img/design/aadithyaa-clothing/ramadan-greeting.jpg"
+   },
+   {
+    "brand": "Portcity Pacific Clothings",
+    "title": "Dress catalogue visual, code SF-101",
+    "type": "Catalogue",
+    "note": "Client supplied only the dress image and code. Model and styling created digitally by me, with the code added.",
+    "src": "img/design/portcity-pacific-clothings/dress-catalogue-visual-code-sf-101.jpg"
+   },
+   {
+    "brand": "Penn_in",
+    "title": "New Year 2026 offer",
+    "type": "Festival",
+    "src": "img/design/penn-in/new-year-2026-offer.jpg"
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Diwali greeting",
+    "type": "Festival",
+    "src": "img/design/penn-in/diwali-greeting.jpg"
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Designer sarees banner",
+    "type": "Website banner",
+    "src": "img/design/penn-in/designer-sarees-banner.jpg",
+    "note": "Banner designed by me for the Penn_in website."
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Chettinad sarees banner",
+    "type": "Website banner",
+    "src": "img/design/penn-in/chettinad-sarees-banner.jpg",
+    "note": "Banner designed by me for the Penn_in website."
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Home page banner, desktop",
+    "type": "Website banner",
+    "src": "img/design/penn-in/home-page-banner-desktop.jpg",
+    "note": "Banner designed by me, shown on the Penn_in website."
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Home page banner, mobile",
+    "type": "Website banner",
+    "src": "img/design/penn-in/home-page-banner-mobile.jpg",
+    "note": "Banner designed by me, shown on the Penn_in website."
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Website home page, desktop",
+    "type": "Website screenshot",
+    "src": "img/design/penn-in/website-home-page-desktop.jpg",
+    "note": "Screenshot of the Penn_in website with my banner."
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Website home page, mobile",
+    "type": "Website screenshot",
+    "src": "img/design/penn-in/website-home-page-mobile.jpg",
+    "note": "Screenshot of the Penn_in website with my banner."
+   },
+   {
+    "brand": "Penn_in",
+    "title": "Ramadan greeting",
+    "type": "Festival",
+    "batch": 9,
+    "src": "img/design/penn-in/ramadan-greeting.jpg"
+   },
+   {
+    "brand": "Sahasraa Institutions",
+    "title": "New Year 2026 poster, with contacts",
+    "type": "Festival",
+    "src": "img/design/sahasraa-institutions/new-year-2026-poster-with-contacts.jpg"
+   },
+   {
+    "brand": "Sahasraa Institutions",
+    "title": "New Year 2026 poster, version without contacts",
+    "type": "Festival",
+    "src": "img/design/sahasraa-institutions/new-year-2026-poster-version-without-contacts.jpg"
+   },
+   {
+    "brand": "Sahasraa Institutions",
+    "title": "Events and placements brochure",
+    "type": "Brochure",
+    "src": "img/design/sahasraa-institutions/events-and-placements-brochure.jpg",
+    "note": "Brochure designed by me to the client’s requirements, after several rounds of discussion."
+   },
+   {
+    "brand": "Sahasraa Institutions",
+    "title": "Departments and courses brochure",
+    "type": "Brochure",
+    "src": "img/design/sahasraa-institutions/departments-and-courses-brochure.jpg",
+    "note": "Brochure designed by me to the client’s requirements, after several rounds of discussion."
+   },
+   {
+    "brand": "Sahasraa Institutions",
+    "title": "Eid al-Fitr greeting",
+    "type": "Festival",
+    "batch": 9,
+    "src": "img/design/sahasraa-institutions/eid-al-fitr-greeting.jpg"
+   },
+   {
+    "brand": "Alif AC Solutions",
+    "title": "Eid Mubarak greeting",
+    "type": "Festival",
+    "batch": 9,
+    "src": "img/design/alif-ac-solutions/eid-mubarak-greeting.jpg"
+   },
+   {
+    "brand": "Growlyn Studio",
+    "title": "Hiring poster, content creator",
+    "type": "Recruitment",
+    "batch": 9,
+    "src": "img/design/growlyn-studio/hiring-poster-content-creator.jpg"
+   },
+   {
+    "brand": "LGTG Solutions",
+    "title": "Hiring poster, job table",
+    "type": "Recruitment",
+    "batch": 9,
+    "src": "img/design/lgtg-solutions/hiring-poster-job-table.jpg"
+   }
+  ],
+  "events": [
+   {
+    "title": "Bio Sprint",
+    "type": "Fiestaa 2025, 15 March",
+    "src": "img/events/bio-sprint.jpg",
+    "blurred": true
+   },
+   {
+    "title": "Med'Thinker, prompt engineering competition",
+    "type": "Fiestaa 2025, 14 March",
+    "src": "img/events/med-thinker-prompt-engineering-competition.jpg",
+    "blurred": true
+   },
+   {
+    "title": "Paper presentation",
+    "type": "Fiestaa 2025, 14 March",
+    "src": "img/events/paper-presentation.jpg",
+    "blurred": true
+   },
+   {
+    "title": "Poster presentation",
+    "type": "Fiestaa 2025, 15 March",
+    "src": "img/events/poster-presentation.jpg",
+    "blurred": true
+   },
+   {
+    "title": "Project presentation",
+    "type": "Fiestaa 2025, 15 March",
+    "src": "img/events/project-presentation.jpg",
+    "blurred": true
+   },
+   {
+    "title": "Webinar: Bioelectrical impedance spectroscopy and biosensing",
+    "type": "IEEE Instrumentation and Measurement Society, 27 September 2025. I was the student coordinator.",
+    "src": "img/events/webinar-bioelectrical-impedance-spectroscopy-and.jpg",
+    "blurred": true
+   },
+   {
+    "title": "AWS Cloud Driven DevOps",
+    "type": "One credit course, CSBS, 12-13 May 2025",
+    "src": "img/events/aws-cloud-driven-devops.jpg",
+    "blurred": false
+   },
+   {
+    "title": "TensorFlow and Convolutional Neural Network",
+    "type": "One credit course, CSBS, 12-13 May 2025",
+    "src": "img/events/tensorflow-and-convolutional-neural-network.jpg",
+    "blurred": false
+   },
+   {
+    "title": "AWS Cloud Driven DevOps",
+    "type": "One credit course, CSBS, 10-11 October 2025",
+    "src": "img/events/aws-cloud-driven-devops-2.jpg",
+    "blurred": false
+   },
+   {
+    "title": "TensorFlow and Convolutional Neural Network",
+    "type": "One credit course, CSBS, 10-11 October 2025",
+    "src": "img/events/tensorflow-and-convolutional-neural-network-2.jpg",
+    "blurred": false
+   },
+   {
+    "title": "Expert talk: Digital Marketing and Analytics",
+    "type": "CSBS, 16 April 2025",
+    "src": "img/events/expert-talk-digital-marketing-and-analytics.jpg",
+    "blurred": false
+   },
+   {
+    "title": "Orientation: AI, IoT and Automation",
+    "type": "Biomedical Engineering and Career Development Centre, 29 October 2025",
+    "src": "img/events/orientation-ai-iot-and-automation.jpg",
+    "blurred": false
+   }
+  ]
+ },
+ "__TL": {
+  "MATLAB": {
+   "src": "img/tools/matlab.jpg",
+   "full": false
+  },
+  "LabVIEW": {
+   "src": "img/tools/labview.jpg",
+   "full": false
+  },
+  "Python": {
+   "src": "img/tools/python.jpg",
+   "full": false
+  },
+  "KiCad": {
+   "src": "img/tools/kicad.jpg",
+   "full": false
+  },
+  "Arduino": {
+   "src": "img/tools/arduino.jpg",
+   "full": true
+  },
+  "ESP32": {
+   "src": "img/tools/esp32.jpg",
+   "full": true
+  },
+  "C": {
+   "src": "img/tools/c.jpg",
+   "full": false
+  },
+  "Figma": {
+   "src": "img/tools/figma.jpg",
+   "full": true
+  },
+  "Illustrator": {
+   "src": "img/tools/illustrator.jpg",
+   "full": true
+  },
+  "Photoshop": {
+   "src": "img/tools/photoshop.jpg",
+   "full": true
+  },
+  "Blender": {
+   "src": "img/tools/blender.jpg",
+   "full": false
+  }
+ },
+ "__CM": {
+  "kpr": "img/logos/kpr-2.png",
+  "umed": "img/logos/umed-2.png",
+  "sg": "img/logos/sg.png",
+  "dm": "img/logos/dm.png",
+  "xa": "img/logos/xa.png"
+ },
+ "__XP": [
+  {
+   "src": "img/xpertautomatix/testing-a-circuit-board-with-a-multimeter.jpg",
+   "cap": "Testing a circuit board with a multimeter"
+  },
+  {
+   "src": "img/xpertautomatix/training-session.jpg",
+   "cap": "Training session"
+  },
+  {
+   "src": "img/xpertautomatix/hands-on-session-with-the-trainer.jpg",
+   "cap": "Hands-on session with the trainer"
+  }
+ ],
+ "__EQREF": {
+  "eq5": "img/equipment/eq5.jpg",
+  "eq6": "img/equipment/eq6.jpg",
+  "eq7": "img/equipment/eq7.jpg",
+  "eq8": "img/equipment/eq8.jpg",
+  "eq9": "img/equipment/eq9.jpg",
+  "eq10": "img/equipment/eq10.jpg",
+  "eq11": "img/equipment/eq11.jpg",
+  "eq12": "img/equipment/eq12.jpg",
+  "eq13": "img/equipment/eq13.jpg"
+ },
+ "__COL": [
+  "img/college/college-01.png",
+  "img/college/college-02.png",
+  "img/college/college-03.png",
+  "img/college/college-04.png",
+  "img/college/college-05.png",
+  "img/college/college-06.png",
+  "img/college/college-07.png",
+  "img/college/college-08.png",
+  "img/college/college-09.png",
+  "img/college/college-10.png",
+  "img/college/college-11.png"
+ ],
+ "loose": {
+  "curtain_photo": "img/profile/photo.jpg",
+  "photo": "img/profile/photo-main.jpg",
+  "resume_old": "docs/resume-old.pdf",
+  "resume": "docs/Mohamed_Tawfeeq_A_Resume.pdf",
+  "xp": "img/misc/xp.jpg",
+  "face": "img/profile/photo.jpg",
+  "fav": "img/profile/favicon.jpg",
+  "font_inter": "fonts/inter.woff2",
+  "font_plus-jakarta-sans": "fonts/plus-jakarta-sans.woff2",
+  "font_jetbrains-mono": "fonts/jetbrains-mono.woff2"
+ }
+}

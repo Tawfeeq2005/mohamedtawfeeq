@@ -1,0 +1,53 @@
+/* Bionic hand project card: prototype photo and facts on the left, the live concept model and EMG demo on the right. */
+.bionic{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(18px,3vw,36px);margin-top:16px;padding:clamp(16px,2.4vw,28px);align-items:start}
+.bionic::after{background:linear-gradient(150deg,var(--glass-solid) 0%,color-mix(in srgb,var(--p-lilac) 55%,var(--glass-solid)) 100%)}
+[data-theme="dark"] .bionic::after{background:linear-gradient(150deg,var(--glass-solid) 0%,color-mix(in srgb,#8F7BE0 14%,var(--glass-solid)) 100%)}
+.bh-info{display:grid;gap:14px;align-content:start}
+.bh-title{font:700 clamp(1.3rem,2.2vw,1.65rem)/1.2 var(--font-display);letter-spacing:-.02em}
+.status.s-lab{background:var(--p-lilac);color:var(--p-lilac-ink)}
+.bh-cover{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+.bh-cover img{display:block;width:100%;aspect-ratio:719/527;object-fit:cover;transition:transform .7s var(--ease-out)}
+.bh-cover:hover img{transform:scale(1.035)}
+.bh-cover-tag{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:.78rem;font-weight:650;color:var(--ink);background:color-mix(in srgb,var(--surface-solid) 70%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border:1px solid var(--glass-edge)}
+.bh-cover-tag .ic{width:14px;height:14px}
+.bh-cap{margin:-4px 0 0;color:var(--ink-3);font-size:.84rem}
+.bh-info .prose{color:var(--ink-2)}
+.bh-info h4{margin:4px 0 0;font:700 .95rem/1.3 var(--font-display)}
+.bh-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+.bh-parts div{padding:9px 12px;background:color-mix(in srgb,var(--surface-solid) 82%,transparent)}
+.bh-parts dt{font-weight:650;font-size:.86rem;color:var(--ink)}
+.bh-parts dd{margin:2px 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.4}
+.bh-live{display:grid;gap:12px;align-content:start;position:sticky;top:calc(var(--nav-h) + 14px)}
+.bh-stage-wrap{position:relative;aspect-ratio:4/3.5;min-height:360px}
+.bh-stage{position:absolute;inset:0;aspect-ratio:auto;height:100%;background:radial-gradient(80% 70% at 60% 0%,rgba(255,255,255,.95),transparent 70%),radial-gradient(60% 55% at 10% 100%,var(--p-lilac),transparent 75%),linear-gradient(180deg,#EFF1F8,#E5E8F3)}
+[data-theme="dark"] .bh-stage{background:radial-gradient(85% 70% at 55% 5%,rgba(143,123,224,.18),transparent 70%),linear-gradient(180deg,#1C2030,#13161F)}
+/* live HUDs */
+.bh-emg{left:12px;bottom:12px;display:grid;gap:4px;width:min(190px,46%);padding:8px 10px}
+.bh-emg p{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;font-size:.72rem;line-height:1.2}
+.bh-emg b{font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+[data-theme="dark"] .bh-emg b{color:#9ADFCB}
+/* the stage's canvas rule (absolute, 100% !important) is for the 3D canvas only, not this trace */
+.bh-stage-wrap .bh-emg canvas{position:static;inset:auto;display:block;width:100%!important;height:44px!important}
+.bh-servo{right:12px;bottom:12px;gap:7px;padding:8px 10px}
+.bh-servo span{display:grid;justify-items:center;gap:4px}
+.bh-servo i{position:relative;display:block;width:8px;height:38px;border-radius:5px;background:var(--line-2);overflow:hidden}
+.bh-servo i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#9ADFCB,var(--accent));transform-origin:50% 100%;transform:scaleY(var(--v,0))}
+.bh-servo em{font:600 .62rem/1 var(--font-mono);font-style:normal;color:var(--ink-3)}
+.bh-coach{left:50%;top:56px;transform:translateX(-50%);max-width:calc(100% - 24px);justify-content:center;text-align:center;font-size:.9rem!important;font-weight:700!important;white-space:normal;transition:background .3s,color .3s,border-color .3s}
+.bh-coach[hidden]{display:none}
+.bh-stage .bh-coach[data-phase="squeeze"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.bh-stage .bh-coach[data-phase="relax"]{background:var(--p-sky);border-color:color-mix(in srgb,var(--p-sky-ink) 30%,transparent);color:var(--p-sky-ink)}
+.bh-stage .bh-coach[data-phase="done"]{background:var(--p-mint);border-color:color-mix(in srgb,var(--p-mint-ink) 30%,transparent);color:var(--p-mint-ink)}
+[data-theme="dark"] .bh-stage .bh-coach[data-phase="squeeze"]{background:#9ADFCB;color:#12151C}
+/* controls */
+.bh-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bh-ctrl .filters{margin:0}
+.bh-flex{user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;min-width:150px}
+.bh-flex.on{transform:scale(.96);background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 0 6px var(--accent-soft),0 12px 26px -12px var(--accent)}
+[data-theme="dark"] .bh-flex.on{background:#B5EBDC;border-color:#B5EBDC}
+.bh-practice[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-soft)}
+.bh-demo{margin:0;color:var(--ink-2);font-size:.9rem}
+.bh-live .fine{margin:0}
+/* one column: title and cover photo first, then the live demo, then the details */
+@media (max-width:980px){.bionic{grid-template-columns:1fr}.bh-info{display:contents}.bh-info>*{order:3}.bh-info>.case-status,.bh-info>.bh-title{order:1}.bh-info>.bh-cover,.bh-info>.bh-cap{order:1}.bh-live{position:static;order:2}}
+@media (max-width:560px){.bh-stage-wrap{aspect-ratio:4/4.6;min-height:0}.bh-parts{grid-template-columns:1fr}.bh-emg p span{display:none}.bh-emg{width:132px}.bh-servo i{height:30px}.bh-flex{flex:1}.bh-coach{top:50px;font-size:.8rem!important}}

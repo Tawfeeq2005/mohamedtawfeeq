@@ -1,0 +1,44 @@
+/* Liquid Glass across the site (inspired by Apple's 2025 design language): soft pastel light behind the page,
+   translucent controls that blur and tint what is under them, light that follows the pointer along their edges,
+   and a springy press with a glow from the point you touched. */
+
+/* pastel light behind everything, so the glass has colour to bend */
+body::after{content:"";position:fixed;inset:-12%;z-index:-11;pointer-events:none;
+  background:radial-gradient(36% 32% at 10% 16%,var(--p-mint),transparent 70%),radial-gradient(32% 30% at 90% 10%,var(--p-lilac),transparent 70%),
+             radial-gradient(34% 32% at 84% 74%,var(--p-peach),transparent 70%),radial-gradient(30% 30% at 16% 88%,var(--p-sky),transparent 70%),
+             radial-gradient(26% 24% at 50% 46%,var(--p-butter),transparent 72%);
+  opacity:.72;animation:lg-drift 46s ease-in-out infinite alternate}
+[data-theme="dark"] body::after{opacity:.09}
+@keyframes lg-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2%,-2%,0) scale(1.04)}100%{transform:translate3d(-2%,1.5%,0) scale(1.02)}}
+
+/* controls: glass pills and buttons with an inner top highlight */
+.btn:not(.btn-primary):not(.btn-li){background:color-mix(in srgb,var(--surface-solid) 58%,transparent);border-color:var(--glass-edge);
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--rim-hi),inset 0 -1px 0 var(--rim-lo),0 1px 1px rgba(29,36,51,.04),0 8px 20px -14px rgba(60,70,110,.35)}
+.btn:not(.btn-primary):not(.btn-li):hover{border-color:var(--glass-edge);background:color-mix(in srgb,var(--surface-solid) 76%,transparent)}
+.btn-primary,.btn-li{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 10px 24px -14px rgba(15,34,53,.7)}
+.filter:not(.on),.sc-chip:not(.on),.icon-btn,.tabs{background:color-mix(in srgb,var(--surface-solid) 55%,transparent);border-color:var(--glass-edge);
+  -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 var(--rim-hi),0 4px 12px -8px rgba(60,70,110,.3)}
+.filter.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px -10px rgba(29,36,51,.55)}
+[data-theme="dark"] .btn:not(.btn-primary):not(.btn-li),[data-theme="dark"] .filter:not(.on),[data-theme="dark"] .sc-chip:not(.on),[data-theme="dark"] .icon-btn,[data-theme="dark"] .tabs{background:rgba(255,255,255,.06)}
+.nav.scrolled{background:color-mix(in srgb,var(--paper) 58%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.9);backdrop-filter:blur(22px) saturate(1.9);box-shadow:inset 0 -1px 0 var(--rim-lo),0 10px 30px -24px rgba(40,50,80,.4)}
+.drawer{background:color-mix(in srgb,var(--surface-solid) 80%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
+.cmdk-in{background:color-mix(in srgb,var(--surface-solid) 78%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1px 0 var(--rim-hi),var(--shadow-2)}
+.tw,.lab-step,.mc-grid li,.mc-steps li:not(.on),.cal-read div,.bh-parts div{background:color-mix(in srgb,var(--surface-solid) 60%,transparent)}
+.lab-step.on{background:color-mix(in srgb,var(--surface-solid) 85%,transparent)}
+
+/* the press: a quick squeeze, then a springy release (WAAPI in 42-glass.js), plus a glow from the touch point */
+.lg-glow{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,255,255,var(--pa,.55)) 0,rgba(255,255,255,0) calc(var(--pr,0) * 1px))!important}
+[data-theme="dark"] .lg-glow{--pa:.18}
+@property --pr{syntax:"<number>";inherits:false;initial-value:0}
+.lg-glow{transition:--pr .5s var(--ease-out)}
+
+/* quieter where it would cost too much or is not wanted */
+html.lite .spot{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite body::after{animation:none}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+@media (prefers-reduced-transparency:reduce){
+  .spot,.btn,.filter,.sc-chip,.icon-btn,.tabs,.nav.scrolled,.drawer,.cmdk-in{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .spot::after{background:var(--surface-solid)}
+  body::after{display:none}
+}

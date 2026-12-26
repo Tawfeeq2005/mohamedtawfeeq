@@ -1,0 +1,122 @@
+/* Design tokens. Minimal pastel: porcelain #F6F7FB, slate ink #1D2433, deep mint accent #34806F,
+   with mint / lilac / peach / sky / butter tints. Dark mode: #12151C, #ECEEF4, pastel mint #9ADFCB. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/plus-jakarta-sans.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format("woff2")}
+
+:root{
+  /* LinkedIn brand blue, used only for LinkedIn actions and posted days */
+  --li:#0A66C2;--li-hi:#004182;--li-dot:#0A66C2;
+  --navy:#1D2433;
+  --teal:#34806F;
+  --ink:#1D2433;
+  --ink-2:#475165;
+  --ink-3:#6E778B;
+  --paper:#F6F7FB;
+  --paper-2:#EEF0F7;
+  --band:#EEF5F2;
+  --surface:rgba(255,255,255,.72);
+  --surface-2:rgba(255,255,255,.92);
+  --surface-solid:#FFFFFF;
+  /* Liquid Glass: translucent fill, edge light and blur for cards, pills and bars */
+  --glass:linear-gradient(165deg,rgba(255,255,255,.7),rgba(255,255,255,.46));
+  --glass-solid:rgba(255,255,255,.62);
+  --glass-edge:rgba(255,255,255,.7);
+  --glass-line:rgba(29,36,51,.07);
+  --rim-hi:rgba(255,255,255,.95);
+  --rim-lo:rgba(255,255,255,.35);
+  --sheen:rgba(255,255,255,.55);
+  --glass-blur:20px;
+  --glass-drop:0 1px 1px rgba(29,36,51,.03),0 14px 34px -22px rgba(60,70,110,.3);
+  --line:rgba(29,36,51,.085);
+  --line-2:rgba(29,36,51,.16);
+  --grid:rgba(29,36,51,.035);
+  --accent:#34806F;
+  --accent-ink:#2A6F62;
+  --accent-soft:rgba(52,128,111,.1);
+  --accent-glow:rgba(52,128,111,.2);
+  --on-accent:#FFFFFF;
+  --p-mint:#D5EFE6;
+  --p-lilac:#E5E0F8;
+  --p-peach:#FCE4D8;
+  --p-sky:#DAE8FA;
+  --p-butter:#FBF0CB;
+  --p-rose:#F9DDE4;
+  --p-mint-ink:#2A6F62;
+  --p-lilac-ink:#5B4BA8;
+  --p-peach-ink:#A2532E;
+  --p-sky-ink:#2F5E9E;
+  --p-butter-ink:#7D6312;
+  --p-rose-ink:#A23E5A;
+  --ok:#2E9A6B;
+  --warn:#A8730F;
+  --warn-soft:rgba(201,138,20,.13);
+  --bad:#C8453B;
+  --screen:#262E45;
+  --screen-2:#2E3752;
+  --sig-ecg:#4FE3A3;
+  --sig-pleth:#4FC9C2;
+  --sig-resp:#F2C94C;
+  --trace:#E0607E;
+  --g-o2:#00A651; --g-air:#E8CF00; --g-n2o:#2F6FD6; --g-vac:#E9EEF2;
+  --shadow-1:0 1px 2px rgba(29,36,51,.04),0 10px 30px -18px rgba(60,70,110,.22);
+  --shadow-2:0 2px 6px rgba(29,36,51,.04),0 30px 60px -30px rgba(60,70,110,.3);
+  --r-s:10px; --r:16px; --r-l:24px;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --max:1220px;
+  --gutter:clamp(16px,4vw,40px);
+  --nav-h:68px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --glass:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  --glass-solid:rgba(30,35,46,.7);
+  --glass-edge:rgba(255,255,255,.09);
+  --glass-line:rgba(255,255,255,.06);
+  --rim-hi:rgba(255,255,255,.3);
+  --rim-lo:rgba(255,255,255,.07);
+  --sheen:rgba(255,255,255,.1);
+  --glass-drop:0 1px 1px rgba(0,0,0,.25),0 18px 40px -24px rgba(0,0,0,.7);
+  --li-dot:#4A9CF0;
+  --navy:#2A3142;
+  --ink:#ECEEF4;
+  --ink-2:#BAC0CE;
+  --ink-3:#8A91A3;
+  --paper:#12151C;
+  --paper-2:#171B24;
+  --band:#151B21;
+  --surface:rgba(255,255,255,.04);
+  --surface-2:rgba(255,255,255,.07);
+  --surface-solid:#1A1F29;
+  --line:rgba(236,238,244,.085);
+  --line-2:rgba(236,238,244,.17);
+  --grid:rgba(236,238,244,.03);
+  --accent:#9ADFCB;
+  --accent-ink:#B5EBDC;
+  --accent-soft:rgba(154,223,203,.1);
+  --accent-glow:rgba(154,223,203,.2);
+  --on-accent:#10241F;
+  --p-mint:rgba(154,223,203,.13);
+  --p-lilac:rgba(190,176,245,.14);
+  --p-peach:rgba(246,190,164,.13);
+  --p-sky:rgba(160,196,245,.13);
+  --p-butter:rgba(240,214,130,.12);
+  --p-rose:rgba(240,168,186,.13);
+  --p-mint-ink:#9ADFCB;
+  --p-lilac-ink:#C8BCF6;
+  --p-peach-ink:#F4BFA6;
+  --p-sky-ink:#A9C9F5;
+  --p-butter-ink:#F0D68A;
+  --p-rose-ink:#F2AFC0;
+  --ok:#5CC99A;
+  --warn:#E7B04A;
+  --warn-soft:rgba(231,176,74,.12);
+  --trace:#F2A0B4;
+  --shadow-1:0 1px 2px rgba(0,0,0,.3),0 12px 30px -18px rgba(0,0,0,.6);
+  --shadow-2:0 2px 6px rgba(0,0,0,.3),0 30px 60px -30px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
